@@ -1,0 +1,523 @@
+.assembly {
+  perspective: 1200px;
+}
+.stack-scene {
+  position: relative;
+  display: block;
+  aspect-ratio: 560/480;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+.stack-scene > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.stack-scene {
+  --collapse: 0;
+  --gap: calc(110px - 87px * var(--collapse));
+  --depth: calc(60px - 48px * var(--collapse));
+}
+[data-plate='0'] {
+  transform: translateY(344px);
+}
+[data-plate='1'] {
+  transform: translateY(calc(344px - var(--gap)));
+}
+[data-plate='2'] {
+  transform: translateY(calc(344px - 2 * var(--gap)));
+}
+[data-guides] {
+  opacity: clamp(0, 1 - 4 * var(--collapse), 1);
+}
+/* Compensate for the 1200px perspective so the plate edges line up at rest. */
+.plane-base {
+  transform: translateZ(calc(-1 * var(--depth))) scale(calc(1.05 - 0.04 * var(--collapse)));
+}
+.plane-top {
+  transform: translateZ(var(--depth)) scale(calc(0.95 + 0.04 * var(--collapse)));
+}
+.labels {
+  transform: translateZ(62px) scale(0.94833);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stack-scene {
+    transition: transform 0.32s cubic-bezier(0.15, 0.7, 0.25, 1);
+  }
+  [data-manual] [data-guides] {
+    transition: opacity 0.18s ease;
+  }
+  [data-manual] .plane,
+  [data-manual] [data-plate] {
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.4, 1);
+  }
+  .plane-top {
+    animation: unfold-top 0.95s cubic-bezier(0.22, 1.08, 0.38, 1) both;
+  }
+  .plane-core {
+    animation: unfold-core 0.83s cubic-bezier(0.22, 1.08, 0.38, 1) both;
+  }
+  .stack-scene .labels {
+    animation: trace-in 0.46s 0.46s both;
+  }
+  .assembly[data-interacted] :is(.plane, .labels) {
+    animation: none;
+  }
+  @keyframes unfold-top {
+    from {
+      transform: translate3d(0, 23%, 10px) rotateY(-12deg);
+    }
+  }
+  @keyframes unfold-core {
+    from {
+      transform: translate3d(0, 12%, -10px) rotateY(-6deg);
+    }
+  }
+  @keyframes trace-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .identity strong svg,
+  .project-text svg,
+  .btn svg,
+  .links a svg,
+  .next svg {
+    transition: transform 0.28s ease;
+  }
+  .identity:is(:hover, :focus-visible) svg,
+  .project:is(:hover, :focus-visible) .project-text svg,
+  .links a:is(:hover, :focus-visible) svg,
+  .btn.small:hover svg {
+    transform: translate(3px, -3px);
+  }
+  .actions .btn:hover svg {
+    transform: translateY(3px);
+  }
+  .next:hover svg {
+    transform: translateX(5px);
+  }
+  #theme svg,
+  #menu[aria-expanded='true'] svg {
+    animation: switch-icon 0.4s ease-out;
+  }
+  #menu[aria-expanded='true'] + nav {
+    animation: enter 0.24s ease-out;
+  }
+  .portrait-frame:after {
+    animation: frame-in 0.7s ease-out;
+  }
+  .stats.in-view dd,
+  .skills .in-view > svg {
+    animation: lift-in 0.6s cubic-bezier(0.22, 1, 0.28, 1) both;
+  }
+  .stats.in-view > div:nth-child(2) dd {
+    animation-delay: 0.06s;
+  }
+  .stats.in-view > div:nth-child(3) dd {
+    animation-delay: 0.12s;
+  }
+  .stats.in-view > div:nth-child(4) dd {
+    animation-delay: 0.18s;
+  }
+  .project .needle {
+    transform-origin: 240px 169px;
+    transition: rotate 0.45s cubic-bezier(0.2, 1.4, 0.4, 1);
+  }
+  .project.in-view .needle {
+    animation: sweep 0.95s cubic-bezier(0.2, 0.8, 0.2, 1.12);
+  }
+  .project:is(:hover, :focus-visible) .needle {
+    rotate: 24deg;
+  }
+  .project :is(.tier, .tile) {
+    transition: translate 0.52s cubic-bezier(0.2, 1.4, 0.3, 1);
+  }
+  .project.in-view .tier:first-child {
+    animation: spread 0.7s ease-out;
+  }
+  .project.in-view .tier:last-child {
+    animation: spread 0.7s ease-out;
+    --lift: 32px;
+  }
+  .project:is(:hover, :focus-visible) .tier:first-child {
+    translate: 0 10px;
+  }
+  .project:is(:hover, :focus-visible) .tier:last-child {
+    translate: 0 -10px;
+  }
+  .project.in-view .tile {
+    animation: lift-in 0.65s cubic-bezier(0.2, 1.4, 0.3, 1) both;
+  }
+  .project.in-view .tile:nth-child(2) {
+    animation-delay: 0.08s;
+  }
+  .project.in-view .tile:nth-child(3) {
+    animation-delay: 0.16s;
+  }
+  .project:is(:hover, :focus-visible) .tile:first-child {
+    translate: -12px 4px;
+  }
+  .project:is(:hover, :focus-visible) .tile:nth-child(2) {
+    translate: 0 -9px;
+  }
+  .project:is(:hover, :focus-visible) .tile:last-child {
+    translate: 12px 4px;
+  }
+  .project.in-view .thread {
+    animation: draw-wave 1.15s ease-out;
+  }
+  .project .thread:nth-child(4n + 1) {
+    transition: translate 0.5s ease;
+  }
+  .project:is(:hover, :focus-visible) .thread:nth-child(4n + 1) {
+    translate: 0 -9px;
+  }
+  @keyframes draw-wave {
+    from {
+      stroke-dasharray: 900;
+      stroke-dashoffset: 900;
+    }
+    to {
+      stroke-dasharray: 900;
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes spread {
+    from {
+      translate: 0 var(--lift, -32px);
+    }
+  }
+  @keyframes sweep {
+    from {
+      transform: rotate(-124deg);
+    }
+  }
+  @keyframes switch-icon {
+    from {
+      transform: rotate(-50deg) scale(0.7);
+    }
+  }
+  @keyframes frame-in {
+    from {
+      transform: translate(-18px, -18px);
+    }
+  }
+  @keyframes lift-in {
+    from {
+      transform: perspective(500px) translateY(13px) rotateX(-20deg);
+    }
+  }
+  @supports (animation-timeline: scroll()) {
+    .reader:before {
+      content: '';
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 5;
+      height: 3px;
+      background: var(--accent);
+      transform-origin: left;
+      animation: reading-progress linear both;
+      animation-timeline: scroll(root);
+    }
+    @keyframes reading-progress {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  nav a,
+  .intro .actions > *,
+  .page-head .btn {
+    animation: arrive 0.53s cubic-bezier(0.22, 0.9, 0.35, 1.15) backwards;
+  }
+  nav a:nth-child(2),
+  .intro .actions > :first-child {
+    animation-delay: 0.06s;
+  }
+  nav a:nth-child(3),
+  .intro .actions > :nth-child(2) {
+    animation-delay: 0.12s;
+  }
+  nav a:nth-child(4),
+  .intro .actions > :nth-child(3) {
+    animation-delay: 0.18s;
+  }
+  .eyebrow:before,
+  nav a[aria-current]:after {
+    transform-origin: left;
+    animation: draw-rule 0.55s 0.08s cubic-bezier(0.3, 0.75, 0.2, 1) backwards;
+  }
+  .brand img,
+  .social svg,
+  .btn,
+  #menu,
+  #theme,
+  .note svg,
+  .back svg {
+    transition:
+      transform 0.32s ease,
+      translate 0.3s ease,
+      scale 0.2s ease,
+      rotate 0.34s ease,
+      background-color 0.2s,
+      color 0.2s,
+      border-color 0.2s;
+  }
+  .brand:hover img {
+    rotate: -9deg;
+    scale: 1.07;
+  }
+  .social a:is(:hover, :focus-visible) svg {
+    translate: 0 -3px;
+    rotate: -6deg;
+  }
+  :is(.btn, #menu, #theme, .choices button):active {
+    scale: 0.96;
+  }
+  .note:is(:hover, :focus-visible) svg {
+    translate: 4px -4px;
+  }
+  .back:is(:hover, :focus-visible) svg {
+    translate: -5px 0;
+  }
+  .page-head .lede,
+  .intro .lede {
+    animation: arrive 0.6s 0.06s ease-out backwards;
+  }
+  .intro h1 span {
+    animation: accent-in 0.8s cubic-bezier(0.26, 0.65, 0.3, 1);
+  }
+  .invite.in-view .btn,
+  footer.in-view a {
+    animation: arrive 0.5s 0.13s ease-out backwards;
+  }
+  .diagram.in-view .connector {
+    transform-origin: top;
+    animation: draw-link 0.6s 0.2s ease-out backwards;
+  }
+  .demo dialog[open] {
+    animation: open-dialog 0.32s cubic-bezier(0.22, 0.88, 0.25, 1.12);
+  }
+  .demo dialog[open]::backdrop {
+    animation: trace-in 0.28s ease-out;
+  }
+  .choices button {
+    transition:
+      scale 0.18s ease,
+      color 0.2s,
+      box-shadow 0.22s,
+      border-color 0.2s;
+  }
+  .choices button[aria-pressed='true'] b {
+    display: inline-block;
+    animation: arrive 0.34s ease-out;
+  }
+  .prose :is(h2, h3):target {
+    animation: highlight-heading 1.4s ease-out;
+  }
+  .prose a,
+  footer a {
+    transition:
+      text-underline-offset 0.2s ease,
+      color 0.2s;
+  }
+  .prose a:hover {
+    text-underline-offset: 7px;
+  }
+  @keyframes arrive {
+    from {
+      translate: 0 10px;
+    }
+  }
+  @keyframes draw-rule {
+    from {
+      scale: 0 1;
+    }
+  }
+  @keyframes draw-link {
+    from {
+      scale: 1 0;
+    }
+  }
+  @keyframes accent-in {
+    from {
+      color: var(--ink);
+    }
+  }
+  @keyframes highlight-heading {
+    from {
+      color: var(--link);
+    }
+  }
+  @keyframes open-dialog {
+    from {
+      transform: perspective(700px) translateY(14px) rotateX(-7deg) scale(0.96);
+    }
+  }
+  ::view-transition-new(root) {
+    animation: page-in 0.3s ease-out;
+  }
+  ::view-transition-old(root) {
+    animation: page-out 0.18s ease-in both;
+  }
+  @keyframes page-in {
+    from {
+      opacity: 0;
+      transform: translateY(7px);
+    }
+  }
+  @keyframes page-out {
+    to {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+  }
+}
+.identity {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  border-radius: 40px 8px 8px 40px;
+}
+.identity strong {
+  font-size: 20px;
+  letter-spacing: -0.04em;
+  font-weight: 650;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.identity strong svg {
+  color: var(--sub);
+}
+.identity .eyebrow {
+  margin: 2px 0 0;
+  gap: 8px;
+  font-size: 11px;
+}
+.identity .eyebrow:before {
+  width: 20px;
+}
+.portrait {
+  aspect-ratio: 1;
+  object-fit: cover;
+  height: auto;
+}
+.identity img {
+  width: 68px;
+  border-radius: 50%;
+  outline: 1px solid var(--border);
+  outline-offset: 3px;
+}
+.identity:is(:hover, :focus-visible) img {
+  outline-color: var(--accent);
+}
+.identity:is(:hover, :focus-visible) strong {
+  color: var(--link);
+}
+.about-intro {
+  display: grid;
+  grid-template-columns: 1fr min(35vw, 410px);
+  align-items: center;
+  gap: 5%;
+  padding-block: clamp(54px, 6vw, 88px);
+}
+.about-intro .page-head {
+  padding: 0;
+}
+.portrait-frame {
+  position: relative;
+  isolation: isolate;
+}
+.portrait-frame img {
+  border-radius: 8%;
+  width: 100%;
+}
+.portrait-frame:before {
+  content: '';
+  position: absolute;
+  inset: -6%;
+  z-index: -1;
+  background: radial-gradient(var(--grid) 1px, transparent 1.2px) center/14px 14px;
+  mask-image: linear-gradient(130deg, #000 20%, transparent 48%, #000 85%);
+}
+.portrait-frame:after {
+  content: '';
+  position: absolute;
+  width: 18%;
+  height: 18%;
+  bottom: -10px;
+  right: -10px;
+  border: 2px solid var(--accent);
+  border-width: 0 2px 2px 0;
+  border-radius: 0 0 50% 0;
+}
+@media (max-width: 880px) {
+  .about-intro {
+    grid-template-columns: 1fr 32vw;
+  }
+  .about-intro h1 {
+    font-size: clamp(36px, 6vw, 50px);
+  }
+}
+@media (max-width: 620px) {
+  .identity {
+    margin: 0 0 22px 4px;
+    gap: 14px;
+  }
+  .identity img {
+    width: 56px;
+  }
+  .identity strong {
+    font-size: 17px;
+  }
+  .identity .eyebrow {
+    font-size: clamp(8px, 2.4vw, 10px);
+    letter-spacing: 0.08em;
+  }
+  .about-intro {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    padding: 38px 0 48px;
+  }
+  .portrait-frame {
+    width: min(84vw, 390px);
+    justify-self: center;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portrait {
+    view-transition-name: ali-portrait;
+  }
+  ::view-transition-group(ali-portrait) {
+    animation-duration: 0.46s;
+    animation-timing-function: cubic-bezier(0.22, 0.74, 0.28, 1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .row-enter {
+    animation: row-enter 0.52s var(--row-delay, 0ms) cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+  .tags .row-enter,
+  .toc .row-enter {
+    --row-distance: 6px;
+  }
+  @keyframes row-enter {
+    from {
+      translate: 0 var(--row-distance, 14px);
+    }
+  }
+}

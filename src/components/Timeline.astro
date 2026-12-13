@@ -1,0 +1,27 @@
+---
+import { career } from '../config/profile'
+---
+
+<section class="block-section">
+  <h2>Experience</h2>
+  <ol>
+    {
+      career.map((job) => (
+        <li class="job" data-reveal>
+          <>
+            <span>{job.dates}</span>
+            <div>
+              <>
+                <h3>{job.role}</h3>
+                <strong>
+                  {job.company} <span>· {job.location}</span>
+                </strong>
+                <p>{job.summary}</p>
+              </>
+            </div>
+          </>
+        </li>
+      ))
+    }
+  </ol>
+</section>

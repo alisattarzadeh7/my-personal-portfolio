@@ -1,0 +1,48 @@
+---
+import Site from '../../layouts/Site.astro'
+import { getCollection } from 'astro:content'
+import { readingTime, formatDate } from '../../lib/notes'
+import { ArrowUpRight } from 'lucide-react'
+const notes = (await getCollection('writing')).sort((a, b) => +b.data.date - +a.data.date)
+---
+
+<Site
+  title="Writing"
+  description="Practical engineering notes from Ali Sattarzadeh on React performance, frontend architecture and developer experience."
+>
+  <div class="page-head">
+    <p class="eyebrow">Writing</p><h1>Engineering notes<span>.</span></h1>
+  </div>
+  {
+    notes.map(({ id, data, body }) => (
+      <a class="note block py-10" href={'/writing/' + id}>
+        <>
+          <time datetime={data.date.toISOString()}>
+            {formatDate(data.date)} · {data.topic} · {readingTime(body)}
+          </time>
+          <div class="flex items-center justify-between gap-5 mt-4">
+            <>
+              <h2>{data.title}</h2>
+              <ArrowUpRight className="shrink-0" />
+            </>
+          </div>
+          <p>{data.description}</p>
+        </>
+      </a>
+    ))
+  }
+</Site>
+<style>
+  .note {
+    border-top: 1px solid var(--line);
+  }
+  .note:hover h2 {
+    color: var(--link);
+  }
+  .note h2 {
+    font-size: clamp(25px, 3vw, 34px);
+  }
+  .note p {
+    max-width: 65ch;
+  }
+</style>

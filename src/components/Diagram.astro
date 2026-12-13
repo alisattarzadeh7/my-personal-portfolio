@@ -1,0 +1,70 @@
+---
+interface Props {
+  kind: 'stack' | 'retrieval'
+}
+const { kind } = Astro.props
+const steps = [
+  ['Repository documentation', 'Guides and repository knowledge'],
+  ['Document processing', 'Passages with their surrounding context'],
+  ['Embeddings', 'FastEmbed converts passages to vectors'],
+  ['Qdrant', 'Stores vectors and finds related passages'],
+  ['FastAPI', 'Provides the retrieval interface'],
+  ['MCP', 'Exposes tools to the client'],
+  ['AI coding agent', 'Uses retrieved context to answer a question'],
+] as const
+---
+
+<figure class="demo diagram">
+  <figcaption class="eyebrow">Conceptual architecture</figcaption>
+  {
+    kind === 'stack' ? (
+      <>
+        <div class="node">
+          Fastify server<small>HTTP request</small>
+        </div>
+        <div class="connector" />
+        <div class="node dark">
+          Astro shell<small>Document composition · SSR</small>
+        </div>
+        <div class="connector" />
+        <div class="branch">
+          {Array.from({ length: 6 }, (_, i) => (
+            <div class="node" data-reveal>
+              React {String(i + 1).padStart(2, '0')}
+              <small>Deploy independently</small>
+            </div>
+          ))}
+        </div>
+        <div class="connector" />
+        <div class="grid grid-cols-2 gap-3">
+          <>
+            <div class="node">Shared components</div>
+            <div class="node">Shared authentication</div>
+          </>
+        </div>
+        <p>
+          Each React app has its own release boundary. The bottom row shows shared dependencies. A
+          request can use a single app.
+        </p>
+      </>
+    ) : (
+      <>
+        <ol>
+          {steps.map(([name, description], i) => (
+            <li data-reveal>
+              <b>0{i + 1}</b>
+              <div>
+                {name}
+                <small>{description}</small>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <p>
+          Read down for the flow of knowledge. A query travels back from the agent through MCP and
+          FastAPI to search Qdrant.
+        </p>
+      </>
+    )
+  }
+</figure>

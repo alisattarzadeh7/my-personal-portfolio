@@ -1,0 +1,112 @@
+---
+import Site from '../layouts/Site.astro'
+import Portrait from '../components/Portrait.astro'
+import Actions from '../components/Actions.astro'
+import Timeline from '../components/Timeline.astro'
+import Contact from '../components/Contact.astro'
+import Projects from '../components/Projects.astro'
+import Stack from '../components/interactive/Stack'
+import { profile as p, impact, expertise } from '../config/profile'
+import {
+  ArrowUpRight,
+  CalendarDays,
+  Users,
+  GraduationCap,
+  Boxes,
+  CodeXml,
+  Layers,
+  Activity,
+  Component,
+  Database,
+  Compass,
+  ChartSpline,
+  BrainCircuit,
+  Server,
+} from 'lucide-react'
+const symbols = [CalendarDays, Users, GraduationCap, Boxes]
+const skills = [
+  CodeXml,
+  Layers,
+  Activity,
+  Component,
+  ChartSpline,
+  Compass,
+  Database,
+  BrainCircuit,
+  Server,
+]
+---
+
+<Site
+  title={p.name}
+  description="Ali Sattarzadeh leads frontend architecture across five teams at Alibaba Travels. Explore his work in React, microfrontends, design systems and web performance."
+>
+  <section class="hero">
+    <div class="intro">
+      <a class="identity" href="/about">
+        <Portrait compact />
+        <div>
+          <strong>{p.name} <ArrowUpRight size={16} aria-hidden /></strong><span class="eyebrow"
+            >{p.title}</span
+          >
+        </div>
+      </a>
+      <h1>Building scalable<br />frontend systems<br />that <span>perform.</span></h1>
+      <p class="lede">
+        I lead frontend architecture across five teams at <strong>{p.company}</strong>, where I
+        mentor 20+ engineers and build shared platforms, design systems and faster travel
+        experiences.
+      </p>
+      <Actions home />
+    </div>
+    <Stack />
+    <script>
+      import { setupStack } from '../lib/stack'
+      setupStack(document.querySelector<HTMLButtonElement>('.assembly')!)
+    </script>
+  </section>
+  <dl class="stats" aria-label="Engineering impact">
+    {
+      impact.map(([value, label], i) => {
+        const Icon = symbols[i]!
+        return (
+          <div>
+            <>
+              <dt>{label}</dt>
+              <dd>
+                <Icon aria-hidden strokeWidth={1.7} size={27} />
+                {value}
+              </dd>
+            </>
+          </div>
+        )
+      })
+    }
+  </dl>
+  <section class="block-section" id="work">
+    <div class="section-title">
+      <h2>Featured work</h2><a href="/work">View all work <ArrowUpRight size={17} /></a>
+    </div><Projects />
+  </section>
+  <section class="block-section">
+    <h2>Technical expertise</h2><div
+      class="skills grid sm:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-9"
+    >
+      {
+        expertise.map(([title, text], i) => {
+          const Icon = skills[i]!
+          return (
+            <div data-reveal>
+              <>
+                <Icon aria-hidden />
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </>
+            </div>
+          )
+        })
+      }
+    </div>
+  </section>
+  <Timeline /><Contact /></Site
+>

@@ -1,0 +1,95 @@
+---
+const { kind } = Astro.props
+---
+
+<div class={'art ' + kind} aria-hidden="true">
+  <svg viewBox="0 0 480 185" fill="none">
+    {
+      kind === 'performance' ? (
+        <>
+          {Array.from({ length: 51 }, (_, i) => (
+            <path
+              d={`M240 169v-${i % 5 === 0 ? 18 : 9}`}
+              stroke={i < 36 ? '#fe5817' : '#aaabae'}
+              stroke-width="2.8"
+              transform={`rotate(${i * 3.6 - 90} 240 169) translate(0 -113)`}
+            />
+          ))}
+          <path d="M92 169a148 148 0 0 1 296 0" stroke="#999" stroke-dasharray="1 5" />
+          <>
+            <path
+              class="needle"
+              d="M240 169L320 106"
+              stroke="currentColor"
+              stroke-width="5"
+              stroke-linecap="round"
+            />
+            <circle cx="240" cy="169" r="13" fill="#ff5c14" stroke="white" stroke-width="4" />
+          </>
+        </>
+      ) : kind === 'stack' ? (
+        <>
+          {[0, 1, 2].map((n) => (
+            <g class="tier" transform={`translate(240 ${139 - n * 45}) scale(1 .46) rotate(45)`}>
+              {[-1, 0, 1].map((x) =>
+                [-1, 0, 1].map((y) => (
+                  <rect
+                    x={x * 48 - 22}
+                    y={y * 48 - 22}
+                    width="44"
+                    height="44"
+                    rx="6"
+                    fill={
+                      n === 1 || (n === 2 && x === 0 && y === 0)
+                        ? '#ff6021'
+                        : n
+                          ? '#f7f7f7'
+                          : '#303134'
+                    }
+                    stroke="#999"
+                  />
+                )),
+              )}
+            </g>
+          ))}
+        </>
+      ) : kind === 'design' ? (
+        <>
+          {['Aa', '✓', '↗'].map((s, i) => (
+            <g class="tile" transform={`translate(${135 + 105 * i} 92) rotate(${(i - 1) * 10})`}>
+              <rect
+                x="-45"
+                y="-45"
+                width="90"
+                height="90"
+                rx="22"
+                fill={['white', '#fc5b19', '#242528'][i]}
+                stroke="#0002"
+              />
+              <text
+                y="13"
+                text-anchor="middle"
+                fill={i ? 'white' : '#222'}
+                font-size="38"
+                font-weight="600"
+              >
+                {s}
+              </text>
+            </g>
+          ))}
+        </>
+      ) : (
+        <>
+          {Array.from({ length: 22 }, (_, i) => (
+            <path
+              class="thread"
+              d={`M30 ${15 + i * 7}C190 ${150 - i * 9} 210 ${240 - i * 12} 330 92S420 ${160 - i * 4} 480 ${170 - i * 7}`}
+              stroke={i % 4 ? '#85878b' : '#fe5515'}
+            />
+          ))}
+          <circle cx="330" cy="92" r="12" fill="#ff5812" stroke="white" stroke-width="4" />
+        </>
+      )
+    }
+  </svg>
+</div>

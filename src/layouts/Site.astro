@@ -1,0 +1,152 @@
+---
+import '../styles/global.css'
+import '../styles/responsive.css'
+import '../styles/movement.css'
+import font from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url'
+import { profile as p, contactLinks } from '../config/profile'
+import { ArrowUpRight, ArrowUp, Moon, Sun, Menu, X } from 'lucide-react'
+interface Props {
+  title: string
+  description: string
+  article?: boolean
+}
+const { title, description, article } = Astro.props
+const path = Astro.url.pathname.replace(/\/$/, '') || '/'
+const canonical = new URL(path === '/' ? '/' : path + '/', Astro.site)
+const pageTitle = path === '/' ? p.name + ' — ' + p.title : title + ' — ' + p.name
+const nav = [
+  ['Home', '/'],
+  ['Work', '/work'],
+  ['About', '/about'],
+  ['Writing', '/writing'],
+] as const
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': new URL('/#ali', Astro.site),
+      name: p.name,
+      jobTitle: p.role,
+      alumniOf: { '@type': 'CollegeOrUniversity', name: p.education.school },
+      knowsLanguage: p.language.name,
+      worksFor: { '@type': 'Organization', name: p.company },
+      sameAs: [p.github, p.linkedin].filter(Boolean),
+      url: Astro.site,
+    },
+    {
+      '@type': 'WebSite',
+      url: Astro.site,
+      name: p.name,
+      author: { '@id': new URL('/#ali', Astro.site) },
+    },
+  ],
+}
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title><meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
+    <meta property="og:url" content={canonical} /><meta
+      property="og:type"
+      content={article ? 'article' : 'website'}
+    />
+    <meta property="og:title" content={pageTitle} /><meta
+      property="og:description"
+      content={description}
+    />
+    <meta property="og:image" content={new URL('/social.png', Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" /><meta
+      name="twitter:title"
+      content={pageTitle}
+    /><meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={new URL('/social.png', Astro.site)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <script is:inline>
+      try {
+        if (localStorage.getItem('theme') === 'dark')
+          document.documentElement.dataset.theme = 'dark'
+      } catch {
+        // Storage is optional in private browsing contexts.
+      }
+    </script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand flex items-center gap-2.5" href="/"
+          ><img src="/mark.svg" width="38" height="34" alt="" />{p.name}</a
+        >
+        <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"
+          ><Menu /><X /></button
+        >
+        <nav id="nav" aria-label="Main">
+          {
+            nav.map(([name, url]) => (
+              <a
+                href={url}
+                aria-current={
+                  path === url
+                    ? 'page'
+                    : url !== '/' && path.startsWith(url + '/')
+                      ? 'location'
+                      : undefined
+                }
+              >
+                {name}
+              </a>
+            ))
+          }
+        </nav>
+        <div class="flex items-center gap-5">
+          <button id="theme" aria-label="Dark theme" aria-pressed="false"
+            ><Moon size={20} /><Sun size={21} /></button
+          >
+          <a class="btn small" href="/contact">Let’s talk <ArrowUpRight size={17} /></a>
+        </div>
+      </div>
+    </header>
+    <main id="main" class="wrap"><slot /></main>
+    <footer class="wrap">
+      <span>© {new Date().getFullYear()} {p.name}</span><div class="flex gap-5 flex-wrap">
+        {contactLinks.map((link) => <a href={link.href}>{link.name}</a>)}
+      </div><a class="flex gap-2 items-center" href="#top">Back to top <ArrowUp size={15} /></a>
+    </footer>
+    <script>
+      import { setupMotion } from '../lib/pageMotion'
+      const root = document.documentElement
+      const theme = document.querySelector<HTMLButtonElement>('#theme')!
+      const update = () => theme.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'))
+      update()
+      theme.onclick = () => {
+        root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'
+        update()
+        try {
+          localStorage.setItem('theme', root.dataset.theme)
+        } catch {
+          /* session only */
+        }
+      }
+      const menu = document.querySelector<HTMLButtonElement>('#menu')!
+      const toggle = (open: boolean) => menu.setAttribute('aria-expanded', String(open))
+      menu.onclick = () => toggle(menu.getAttribute('aria-expanded') !== 'true')
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+          toggle(false)
+          menu.focus()
+        }
+      })
+      for (const event of ['click', 'focusin'])
+        document.addEventListener(event, (e) => {
+          if (e.target instanceof Element && !e.target.closest('header')) toggle(false)
+        })
+      setupMotion()
+    </script>
+  </body>
+</html>

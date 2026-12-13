@@ -1,0 +1,41 @@
+---
+import { profile, selectedProjects } from '../../config/profile'
+import Site from '../../layouts/Site.astro'
+import Projects from '../../components/Projects.astro'
+import Contact from '../../components/Contact.astro'
+---
+
+<Site
+  title="Engineering work"
+  description="Case studies and selected projects at Alibaba Travels spanning web performance, microfrontends, design systems, AI developer tools and travel platforms."
+>
+  <div class="page-head">
+    <p class="eyebrow">Case studies</p><h1>Engineering work<span>.</span></h1>
+  </div><Projects />
+  <section class="block-section">
+    <p class="eyebrow">{profile.company}</p>
+    <h2>More selected projects</h2>
+    {
+      selectedProjects.map((project) => (
+        <article
+          data-reveal
+          class="grid gap-3 md:grid-cols-[1fr_2fr] md:gap-10 py-8 border-t border-[var(--line)]"
+        >
+          <div>
+            <p class="eyebrow">{project.year}</p>
+            <h3>{project.title}</h3>
+          </div>
+          <div>
+            <p class="leading-7 text-[var(--sub)]">{project.description}</p>
+            <ul class="tags">
+              {project.tools.map((tool) => (
+                <li>{tool}</li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      ))
+    }
+  </section>
+  <Contact /></Site
+>

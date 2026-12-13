@@ -1,0 +1,24 @@
+---
+import { Image } from 'astro:assets'
+import portrait from '../assets/ali-portrait.png'
+import { profile } from '../config/profile'
+interface Props {
+  compact?: boolean
+}
+const { compact = false } = Astro.props
+---
+
+<Image
+  src={portrait}
+  alt={compact ? '' : profile.name}
+  class="portrait"
+  widths={compact ? [72, 144, 216] : [320, 480, 640, 880]}
+  sizes={compact
+    ? '(max-width:620px) 56px, 68px'
+    : '(max-width:620px) 84vw, (max-width:880px) 32vw, (max-width:1250px) 35vw, 410px'}
+  format="webp"
+  quality={82}
+  loading="eager"
+  decoding="async"
+  fetchpriority={compact ? 'auto' : 'high'}
+/>

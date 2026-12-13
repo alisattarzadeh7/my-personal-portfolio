@@ -1,0 +1,52 @@
+---
+import Site from './Site.astro'
+import '../styles/reader.css'
+import { ArrowLeft } from 'lucide-react'
+import type { MarkdownHeading } from 'astro'
+interface Props {
+  title: string
+  description: string
+  headings: MarkdownHeading[]
+  section: 'work' | 'writing'
+  info: string
+  tools?: string[]
+}
+const { title, description, headings, section, info, tools } = Astro.props
+const sections = headings.filter((h) => h.depth === 2)
+---
+
+<Site {title} {description} article>
+  <article class="reader">
+    <div class="page-head">
+      <a class="back" href={'/' + section}><ArrowLeft size={17} />All {section}</a>
+      <p class="eyebrow">{info}</p><h1>{title}</h1>
+      <p class="lede">{description}</p>
+      {
+        tools && (
+          <ul class="tags">
+            {tools.map((t) => (
+              <li>{t}</li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+    <div class="reading-grid">
+      <aside class="toc" aria-label="Table of contents">
+        {
+          sections.length > 1 && (
+            <>
+              <strong>On this page</strong>
+              {sections.map((h) => (
+                <a href={'#' + h.slug}>{h.text}</a>
+              ))}
+            </>
+          )
+        }
+      </aside>
+      <div class="reading-body">
+        <slot name="demo" /><div class="prose"><slot /></div><slot name="next" />
+      </div>
+    </div>
+  </article></Site
+>

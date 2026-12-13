@@ -1,0 +1,74 @@
+---
+import '../styles/reader.css'
+import Portrait from '../components/Portrait.astro'
+import Site from '../layouts/Site.astro'
+import Timeline from '../components/Timeline.astro'
+import Contact from '../components/Contact.astro'
+import Actions from '../components/Actions.astro'
+import { profile } from '../config/profile'
+---
+
+<Site
+  title="About"
+  description="Ali Sattarzadeh’s path from full stack engineering to frontend leadership, and how he thinks about team ownership, web performance and developer tools."
+>
+  <div class="about-intro">
+    <div class="page-head">
+      <p class="eyebrow">About me</p><h1>I’m Ali Sattarzadeh<span>.</span></h1>
+      <p class="lede">
+        I’m based in {profile.location}, with over eight years in software engineering. As {
+          profile.role
+        } at {profile.company}, I set the frontend strategy for five engineering teams.
+      </p><Actions />
+    </div><div class="portrait-frame"><Portrait /></div>
+  </div>
+  <div class="prose max-w-[710px] mb-16">
+    <h2>From transactions to travel</h2>
+    <p>
+      I started in full stack engineering, working on exchange software. Building both wallet
+      interfaces and the systems behind them made me interested in what happens between a click and
+      a trustworthy result. I carried that question into travel booking, where a search, a
+      reservation and a payment each have a different cost of failure.
+    </p>
+    <h2>How I approach architecture</h2>
+    <p>
+      I like to start with a change a team needs to make. Who has to coordinate it? How much
+      JavaScript does it add to a traveler’s phone? Can the team undo the release on its own? Those
+      questions connect the shape of the codebase to the people building and using it.
+    </p>
+    <h2>Leading across teams</h2>
+    <p>
+      I mentor 20+ frontend engineers. I oversee hiring, interviews, performance reviews and
+      promotion decisions, and work with each engineer on a career development plan. In a technical
+      discussion, I want the person closest to the problem to be able to explain the alternatives
+      and make a decision. A shared standard is useful when it makes that next decision easier.
+    </p>
+    <h2>Why I build developer tools</h2>
+    <p>
+      As teams grow, a lot of engineering time goes into rediscovering context. I’m interested in
+      making that knowledge easier to find, whether it’s a component example in Storybook or a
+      relevant passage retrieved by a coding assistant. I built a knowledge platform that helps 50+
+      technical staff find relevant engineering documentation. My other ongoing interests are React
+      hydration, mobile performance and server rendering.
+    </p>
+  </div>
+  <Timeline />
+  <section class="block-section" aria-labelledby="education" data-reveal>
+    <h2 id="education">Education & language</h2>
+    <div class="grid md:grid-cols-2 gap-8">
+      <div>
+        <p class="eyebrow">{profile.education.years}</p>
+        <h3>{profile.education.degree}</h3>
+        <p class="mt-3 text-[var(--sub)]">
+          {profile.education.school}<br />{profile.education.location}
+        </p>
+      </div>
+      <div>
+        <p class="eyebrow">Language</p>
+        <h3>{profile.language.name}</h3>
+        <p class="mt-3 text-[var(--sub)]">{profile.language.proficiency}</p>
+      </div>
+    </div>
+  </section>
+  <Contact /></Site
+>

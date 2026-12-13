@@ -1,0 +1,49 @@
+---
+import Site from '../layouts/Site.astro'
+import { profile as p, contactLinks } from '../config/profile'
+import { ArrowUpRight, Download } from 'lucide-react'
+---
+
+<Site
+  title="Contact"
+  description="Contact Ali Sattarzadeh about frontend engineering, architecture and international leadership roles. Open to relocation."
+>
+  <div class="page-head">
+    <p class="eyebrow">Contact</p><h1>Let’s talk<span>.</span></h1><p class="lede">
+      I’m based in {p.location}. {p.invitation} If you’re hiring, I’d love to hear about your team and
+      the engineering problems you’re working on.
+    </p>
+  </div>
+  <div class="links max-w-[760px] mb-20">
+    {
+      [...contactLinks].reverse().map((link) => (
+        <a href={link.href} data-reveal>
+          {link.name === 'Email' ? p.email : link.name}
+          <ArrowUpRight />
+        </a>
+      ))
+    }
+    {
+      p.cv && (
+        <a href={p.cv} download>
+          Download CV <Download />
+        </a>
+      )
+    }
+  </div></Site
+>
+<style>
+  .links a {
+    padding: 24px 0;
+    border-top: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: clamp(16px, 4vw, 25px);
+    font-weight: 550;
+    letter-spacing: -0.04em;
+  }
+  .links a:hover {
+    color: var(--link);
+  }
+</style>
