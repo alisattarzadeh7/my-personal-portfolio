@@ -283,7 +283,7 @@
     translate: 0 -3px;
     rotate: -6deg;
   }
-  :is(.btn, #menu, #theme, .choices button):active {
+  :is(.btn, #menu, #theme, .choices label):active {
     scale: 0.96;
   }
   .note:is(:hover, :focus-visible) svg {
@@ -313,16 +313,12 @@
   .demo dialog[open]::backdrop {
     animation: trace-in 0.28s ease-out;
   }
-  .choices button {
+  .choices label {
     transition:
       scale 0.18s ease,
       color 0.2s,
       box-shadow 0.22s,
       border-color 0.2s;
-  }
-  .choices button[aria-pressed='true'] b {
-    display: inline-block;
-    animation: arrive 0.34s ease-out;
   }
   .prose :is(h2, h3):target {
     animation: highlight-heading 1.4s ease-out;

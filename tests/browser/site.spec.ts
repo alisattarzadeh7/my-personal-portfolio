@@ -119,32 +119,87 @@ test('keyboard controls the hero and the CV is a PDF', async ({ page }) => {
   const response = await page.request.get(download.url())
   expect((await response.body()).subarray(0, 5).toString()).toBe('%PDF-')
 })
-test('changing metric updates labels and normalized bar including zero', async ({ page }) => {
-  await page.goto('/work/web-performance/')
-  await page.waitForSelector('astro-island:not([ssr])')
-  const chart = page.locator('[aria-live=polite]')
-  for (const [name, value, portion] of [
-    ['INP', '180ms', 180 / 822],
-    ['CLS', '0.00', 0],
-    ['LCP', '1.5s', 1.5 / 4.6],
-  ] as const) {
-    const pick = page.getByRole('button', { name: new RegExp(name) })
-    await pick.press('Enter')
-    await expect(pick).toHaveAttribute('aria-pressed', 'true')
-    await expect(chart.locator('.measure b').last()).toHaveText(value)
-    await expect
-      .poll(() =>
-        chart
-          .locator('.measure > div')
-          .last()
-          .evaluate(
-            (el) =>
-              el.firstElementChild!.getBoundingClientRect().width /
-              el.getBoundingClientRect().width,
-          ),
+test('field charts switch by keyboard and plot one landing page to scale without JS', async ({
+  browser,
+  baseURL,
+  isMobile,
+}) => {
+  const page = await browser.newPage({
+    baseURL,
+    javaScriptEnabled: false,
+    viewport: isMobile ? { width: 320, height: 800 } : { width: 1440, height: 960 },
+    reducedMotion: isMobile ? 'reduce' : 'no-preference',
+  })
+  try {
+    await page.goto('/work/web-performance/')
+    await expect(page.getByRole('radio', { name: 'CLS' })).toBeChecked()
+    await expect(page.locator('.vital-result:visible')).toHaveAttribute('data-metric','CLS')
+    await page.getByRole('radio', { name: 'CLS' }).focus()
+    for (const [name, values, max, good] of [
+      ['LCP', ['4587', '1501'], 5000, 2500],
+      ['INP', ['822', '178'], 1000, 200],
+      ['CLS', ['0.33', '0.00'], 0.4, 0.1],
+    ] as const) {
+      await page.keyboard.press('ArrowRight')
+      await expect(page.getByRole('radio', { name })).toBeChecked()
+      // Both panels are visible during the crossfade. Wait for the selected one to settle.
+      const chart = page.locator(`[data-metric="${name}"]`)
+      await expect(chart).toHaveCSS('opacity', '1')
+      await expect(page.locator('.vital-result:visible')).toHaveCount(1)
+      await expect(chart.locator('.vital-values b')).toHaveText([...values])
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+        true,
       )
-      .toBeCloseTo(portion, 2)
+      if (isMobile) {
+        expect(await chart.evaluate((el) => getComputedStyle(el).transitionDuration)).toBe('0s')
+      }
+      const endpoints = await chart.locator('svg path[stroke]').evaluateAll((paths) =>
+        paths.flatMap((path) => {
+          const line = path as SVGPathElement
+          const height = line.ownerSVGElement!.viewBox.baseVal.height
+          return [0, line.getTotalLength()].map(
+            (distance) => 1 - line.getPointAtLength(distance).y / height,
+          )
+        }),
+      )
+      expect(endpoints).toHaveLength(values.length)
+      values.forEach((value, i) => expect(endpoints[i]).toBeCloseTo(Number(value) / max, 3))
+      const line = await chart
+        .locator('.good-line')
+        .evaluate((el) => parseFloat(getComputedStyle(el).bottom) / el.parentElement!.clientHeight)
+      expect(line).toBeCloseTo(good / max, 3)
+    }
+  } finally {
+    await page.close()
   }
+})
+test('the tab indicator follows rapid metric changes without moving the article', async ({
+  page,
+}) => {
+  await page.goto('/work/web-performance/')
+  const tabs = page.locator('.choices')
+  await tabs.scrollIntoViewIfNeeded()
+  await expect(page.locator('astro-island:not([ssr]) .choices')).toBeVisible()
+  await expect(tabs.getByRole('radio', { name: 'CLS' })).toBeChecked()
+  await expect(tabs.locator('label:has(.choice-highlight)')).toHaveText('CLS')
+  await expect(page.locator('[data-metric="CLS"]')).toHaveCSS('opacity','1')
+  const height = await page.locator('.vitals').evaluate((el) => el.clientHeight)
+  await tabs.getByText('INP').click()
+  await tabs.getByText('LCP').click()
+  const selected = tabs.locator('label:has(:checked)')
+  await expect(selected).toHaveText('LCP')
+  await expect(selected.locator('.choice-highlight')).toBeVisible()
+  await expect
+    .poll(() =>
+      selected.evaluate((el) => {
+        const indicator = el.querySelector('.choice-highlight')!
+        return Math.abs(el.getBoundingClientRect().left - indicator.getBoundingClientRect().left)
+      }),
+    )
+    .toBeLessThan(1)
+  await expect(page.locator('[data-metric="LCP"]')).toHaveCSS('opacity', '1')
+  await expect(page.locator('.vital-result:visible')).toHaveCount(1)
+  expect(await page.locator('.vitals').evaluate((el) => el.clientHeight)).toBe(height)
 })
 test('playground updates API and returns keyboard focus', async ({ page }) => {
   await page.goto('/work/design-system/')

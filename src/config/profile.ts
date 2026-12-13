@@ -105,23 +105,27 @@ export const career = [
       'Two other engineers and I designed the Laravel backend and database schema for a cryptocurrency exchange. I built trading, wallet, deposit, withdrawal and transaction features, plus right-to-left web interfaces and an Ionic app with market charts, two-factor authentication, notifications and onboarding.',
   },
 ]
+export const fieldData = {
+  before: { period: 'Jun 14 – Jul 11', LCP: 4587, INP: 822, CLS: 0.33 },
+  after: { period: 'Nov 8 – Dec 5', LCP: 1501, INP: 178, CLS: 0 },
+} as const
 export const vitals = [
   {
     name: 'LCP',
     full: 'Largest Contentful Paint',
-    before: 4.6,
-    after: 1.5,
-    unit: 's',
-    digits: 1,
+    max: 5000,
+    good: 2500,
+    unit: ' ms',
+    digits: 0,
     detail:
       'When the largest visible image or text block renders. Both resource discovery and main-thread work can delay this moment.',
   },
   {
     name: 'INP',
     full: 'Interaction to Next Paint',
-    before: 822,
-    after: 180,
-    unit: 'ms',
+    max: 1000,
+    good: 200,
+    unit: ' ms',
     digits: 0,
     detail:
       'How long a near-worst interaction takes to reach the next paint, including input delay, event handling and presentation.',
@@ -129,8 +133,8 @@ export const vitals = [
   {
     name: 'CLS',
     full: 'Cumulative Layout Shift',
-    before: 0.33,
-    after: 0,
+    max: 0.4,
+    good: 0.1,
     unit: '',
     digits: 2,
     detail:

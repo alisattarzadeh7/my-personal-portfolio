@@ -1,0 +1,337 @@
+.reader:has(.vitals) .page-head {
+  max-width: none;
+  padding-block: 32px;
+}
+.reader:has(.vitals) .back {
+  margin-bottom: 28px;
+}
+.reader:has(.vitals) .lede {
+  max-width: 76ch;
+  margin-top: 16px;
+}
+@media (min-width: 601px) {
+  .reader:has(.vitals) h1 {
+    font-size: clamp(40px, 4.5vw, 62px);
+  }
+}
+.vitals {
+  --inset: 56px;
+  --good: #087354;
+  font-variant-numeric: tabular-nums;
+}
+[data-theme='dark'] .vitals {
+  --good: #6cdaba;
+}
+.vitals-header,
+.vital-summary :is(dt, dd),
+.vital-key,
+.vital-key span {
+  display: flex;
+  align-items: center;
+}
+.vitals-header,
+.vital-summary :is(dt, dd) {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.vitals-header {
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+  gap: 18px;
+}
+.vitals-header h2 {
+  font-size: 28px;
+  line-height: 1.1;
+}
+.choices {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 4px;
+  background: var(--panel);
+}
+.choices label {
+  position: relative;
+  padding: 11px 26px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--sub);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.choices label:hover {
+  color: var(--link);
+}
+.choices label:has(:checked) {
+  color: var(--paper);
+}
+.choices b {
+  position: relative;
+  z-index: 1;
+  font-weight: 650;
+}
+.choice-highlight {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--ink);
+  box-shadow: 0 2px 6px #0001;
+}
+.vitals astro-island[ssr] .choice-highlight {
+  display: none;
+}
+.vitals astro-island[ssr] label:has(:checked) {
+  background: var(--ink);
+}
+.choices label:has(:focus-visible) {
+  outline: 3px solid var(--link);
+  outline-offset: 2px;
+}
+.vital-panels {
+  display: grid;
+}
+.vital-result {
+  grid-area: 1/1;
+  min-width: 0;
+  display: grid;
+  visibility: hidden;
+  opacity: 0;
+  grid-template-columns: 31% minmax(0, 1fr);
+  gap: 5%;
+  align-items: center;
+  padding-block: 26px;
+}
+.vitals:has([value='LCP']:checked) [data-metric='LCP'],
+.vitals:has([value='INP']:checked) [data-metric='INP'],
+.vitals:has([value='CLS']:checked) [data-metric='CLS'] {
+  visibility: visible;
+  opacity: 1;
+  --line-offset: 0px;
+}
+.vital-summary h3 {
+  font-size: 20px;
+  letter-spacing: -0.03em;
+}
+.vital-summary p,
+.vital-note {
+  font-size: 14px;
+  color: var(--sub);
+  line-height: 1.6;
+}
+.vital-summary p {
+  margin-top: 6px;
+  min-height: 6.4em;
+}
+.vital-summary dl > div {
+  padding-top: 14px;
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.vital-summary dt {
+  font-weight: 630;
+  font-size: 14px;
+}
+.vital-summary dt span {
+  color: var(--sub);
+  font-size: 12px;
+  font-weight: 480;
+}
+.vital-summary dd {
+  margin-top: 4px;
+  font-weight: 630;
+  font-size: 21px;
+}
+.vital-summary strong {
+  color: var(--good);
+  background: color-mix(in srgb, var(--good) 9%, transparent);
+  font-size: 12px;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+.vital-key {
+  gap: 20px;
+  justify-content: center;
+  margin-bottom: 38px;
+  font-size: 13px;
+  color: var(--sub);
+  font-weight: 550;
+}
+.vital-key span {
+  gap: 7px;
+}
+.vital-key span:before {
+  content: '';
+  width: 22px;
+  border-top: 3px solid var(--accent);
+}
+.vital-key span:last-child {
+  color: var(--good);
+}
+.vital-key span:last-child:before {
+  border-top: 2px dotted;
+}
+.vital-plot,
+.vital-axis {
+  margin-left: 44px;
+  text-align: center;
+}
+.vital-plot {
+  position: relative;
+  height: 220px;
+}
+.vital-values {
+  position: absolute;
+  inset: 0 var(--inset);
+}
+.vital-plot svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.vital-plot path[stroke] {
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+}
+.vital-tick,
+.good-line {
+  position: absolute;
+  width: 100%;
+  border-top: 1px solid var(--line);
+}
+.vital-tick span {
+  position: absolute;
+  right: calc(100% + 10px);
+  transform: translateY(-50%);
+  font-size: 12px;
+  color: var(--sub);
+}
+.good-line {
+  border-top: 2px dotted var(--good);
+}
+.vital-series {
+  color: var(--link);
+}
+.vital-series span {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, 50%);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 3px solid var(--accent);
+  background: var(--paper);
+  box-shadow: 0 0 0 2px var(--paper);
+}
+.vital-series .before {
+  left: 0;
+}
+.vital-series .after {
+  left: 100%;
+}
+.vital-series b {
+  position: absolute;
+  font-size: 14px;
+  line-height: 1.25;
+  font-weight: 680;
+  background: var(--paper);
+  padding-inline: 2px;
+}
+.before b {
+  right: calc(50% + 12px);
+}
+.after b {
+  left: calc(50% + 12px);
+}
+.vital-axis {
+  display: flex;
+  justify-content: space-between;
+  padding: 26px var(--inset) 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+.vital-axis span:first-child {
+  transform: translateX(-50%);
+}
+.vital-axis span:last-child {
+  transform: translateX(50%);
+}
+.vital-note {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .vital-result {
+    transition:
+      opacity 0.34s cubic-bezier(0.4, 0, 0.2, 1),
+      visibility 0.34s;
+  }
+  .vital-values {
+    transform: translateY(var(--line-offset, 6px));
+    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+@media (max-width: 990px) {
+  .vital-result {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+  .vital-figure {
+    grid-row: 1;
+  }
+  .vital-summary p {
+    min-height: 0;
+  }
+  .vital-summary dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 26px;
+  }
+}
+@media (max-width: 710px) {
+  .vital-summary dl {
+    display: block;
+  }
+  .vitals {
+    --inset: 44px;
+  }
+  .vital-key span:before {
+    width: 14px;
+  }
+  .vitals-header .choices {
+    width: 100%;
+  }
+  .choices label {
+    padding-inline: 0;
+  }
+  .vital-key {
+    font-size: 12px;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+  }
+  .vital-key span {
+    gap: 5px;
+  }
+  .vital-plot,
+  .vital-axis {
+    margin-left: 34px;
+  }
+  .vital-plot {
+    height: 185px;
+  }
+  .vital-tick span {
+    right: calc(100% + 6px);
+    font-size: 11px;
+  }
+  .vital-series b {
+    font-size: 12px;
+  }
+  .vitals-header .eyebrow {
+    letter-spacing: 0.04em;
+    font-size: 11px;
+  }
+}

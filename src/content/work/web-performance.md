@@ -4,7 +4,7 @@ topic: Web performance
 order: 1
 visual: performance
 tools: [Core Web Vitals, React, TypeScript, SSR]
-description: I led performance work on the homepage and travel landing pages. On one production page, p75 LCP fell from 4.6s to 1.5s and INP from 822ms to 180ms.
+description: I led performance work on the homepage and travel landing pages. On one landing page, mobile p75 LCP fell from 4.59 s to 1.50 s and INP from 822 ms to 178 ms.
 ---
 
 ## Overview
@@ -13,7 +13,7 @@ A traveler can see the search form and still be unable to use it. That distincti
 
 ## Engineering challenge
 
-On the representative page, mobile visitors at the 75th percentile waited 4.6 seconds for the largest content to paint. Interaction latency was a separate problem. At 822 milliseconds, there was time for someone to tap a second time before seeing feedback from the first tap.
+On one representative production landing page, mobile visitors at the 75th percentile waited 4.6 seconds for the largest content to paint. Interaction latency was a separate problem. At 822 milliseconds, there was time for someone to tap a second time before seeing feedback from the first tap.
 
 ## Constraints
 
@@ -41,7 +41,9 @@ A smaller initial bundle can introduce a request waterfall at interaction time. 
 
 ## Results
 
-On **one representative production landing page**, mobile p75 LCP decreased by 67% and INP by 78%, rounded to whole percentages. CLS moved from 0.33 to 0.00. Other pages showed similar positive trends. These figures describe only the measured page and cannot isolate the effect of any single change.
+On **one representative production landing page**, all three mobile p75 metrics reached the good range. LCP fell from 4,587 ms to 1,501 ms (67% lower), INP from 822 ms to 178 ms (78% lower) and CLS from 0.33 to 0.00.
+
+The measurements compare Chrome visits on phones from June 14 through July 11 and November 8 through December 5, 2026. These two 28-day windows cannot isolate the contribution of any one optimization.
 
 ## Lessons learned
 

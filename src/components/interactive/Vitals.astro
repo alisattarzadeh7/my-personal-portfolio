@@ -1,0 +1,92 @@
+---
+import { fieldData, vitals } from '../../config/profile'
+import { displayMetric, reduction } from '../../lib/metrics'
+import MetricTabs from './MetricTabs'
+import { renderLine } from '../../lib/vitalChart'
+import '../../styles/vitals.css'
+---
+
+<section class="demo vitals" aria-label="Mobile performance comparison">
+  <div class="vitals-header">
+    <div>
+      <p class="eyebrow">Chrome on phones · p75 · 2026</p>
+      <h2>Core Web Vitals</h2>
+    </div>
+    <MetricTabs client:visible names={vitals.map((metric) => metric.name)} />
+  </div>
+  <div class="vital-panels">
+    {
+      vitals.map((metric) => {
+        const { name, full, max, good, detail } = metric
+        const format = (v: number) => displayMetric(v, metric)
+        const position = (v: number) => 'bottom:' + (v / max) * 100 + '%'
+        const { before, after } = fieldData
+        const steps = name === 'CLS' ? 4 : 5
+        return (
+          <div class="vital-result" data-metric={name}>
+            <div class="vital-summary">
+              <h3>{full}</h3>
+              <p>{detail}</p>
+              <dl>
+                <div>
+                  <dt>
+                    Before <span>{before.period}</span>
+                  </dt>
+                  <dd>{format(before[name])}</dd>
+                </div>
+                <div>
+                  <dt>
+                    After <span>{after.period}</span>
+                  </dt>
+                  <dd>
+                    {format(after[name])}{' '}
+                    <strong>{reduction(before[name], after[name])}% lower</strong>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+            <div class="vital-figure">
+              <div class="vital-key">
+                <span>Mobile p75</span>
+                <span>Good ≤ {format(good)}</span>
+              </div>
+              <div aria-hidden="true">
+                <div class="vital-plot">
+                  {Array.from({ length: steps + 1 }, (_, i) => {
+                    const tick = (i * max) / steps
+                    return (
+                      <div class="vital-tick" style={position(tick)}>
+                        <span>{tick.toFixed(metric.digits)}</span>
+                      </div>
+                    )
+                  })}
+                  <div class="good-line" style={position(good)} />
+                  <div class="vital-values">
+                    <Fragment set:html={renderLine(metric)} />
+                    <div class="vital-series">
+                      {(['before', 'after'] as const).map((period) => (
+                        <span class={period} style={position(fieldData[period][name])}>
+                          <b>{fieldData[period][name].toFixed(metric.digits)}</b>
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+                <div class="vital-axis">
+                  <>
+                    <span>Before</span>
+                    <span>After</span>
+                  </>
+                </div>
+              </div>
+            </div>
+          </div>
+        )
+      })
+    }
+  </div>
+  <p class="vital-note">
+    Each point represents 28 days of Chrome visits on phones to one production landing page. Lower
+    is better.
+  </p>
+</section>

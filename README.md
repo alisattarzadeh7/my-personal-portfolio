@@ -35,7 +35,7 @@ The generated studio portrait lives in `src/assets/ali-portrait.png`. Astro and 
 
 ## Rendering and animation
 
-Astro generates each route as HTML. The homepage illustration uses server-rendered React SVG with CSS perspective and individual depth planes. Scrolling through the hero progressively compresses the stack. Scrolling back restores its spacing. Reduced motion leaves the layers under manual control. Fine pointers can tilt the stack, and tapping or pressing Enter or Space toggles its layers. The project cards animate once on entry and respond to hover and keyboard focus. Only the performance comparison and dialog playground hydrate React. Both use motion/react. A shared observer in `src/lib/pageMotion.ts` staggers visible list rows and section entrances. All effects respect the visitor’s reduced-motion preference. Page navigation uses native view transitions where available. Reduced motion skips entrance effects and changes interactive states immediately.
+Astro generates each route as HTML. The homepage illustration uses server-rendered React SVG with CSS perspective and individual depth planes. Scrolling through the hero progressively compresses the stack. Scrolling back restores its spacing. Reduced motion leaves the layers under manual control. Fine pointers can tilt the stack, and tapping or pressing Enter or Space toggles its layers. The project cards animate once on entry and respond to hover and keyboard focus. Only the metric switcher and dialog playground hydrate React and use motion/react. The performance comparison renders Apache ECharts SVG at build time. Native radio inputs switch line charts even without JavaScript. Motion animates the shared tab indicator once hydrated. The charts use two 28-day p75 snapshots from one landing page and omit unlabelled intermediate points. A shared observer in `src/lib/pageMotion.ts` staggers visible list rows and section entrances. All effects respect the visitor’s reduced-motion preference. Page navigation uses native view transitions where available. Reduced motion skips entrance effects and changes interactive states immediately.
 
 ## Quality checks
 
@@ -53,5 +53,4 @@ Playwright starts or reuses the preview on port 4322 by default. Set PORTFOLIO_T
 
 - TODO: Supply the production origin and rebuild with SITE_URL.
 - TODO: Review the first-person editorial copy, particularly the engineering reflections and article.
-- TODO: Add a public, approved field measurement period and source if available. The case study contains only the supplied results. No screenshot was supplied.
 - Run another audit on the final host to account for network conditions and caching. Local lab measurements cannot establish visitor INP or real-user percentiles.
