@@ -1,6 +1,6 @@
 export const profile = {
   name: 'Ali Sattarzadeh',
-  title: 'Lead Frontend Engineer',
+  title: 'Lead Frontend Engineer | Frontend Platform Engineering',
   company: 'Alibaba Travels',
   role: 'Lead Frontend Engineer & Frontend Chapter Lead',
   location: 'Mashhad, Iran',

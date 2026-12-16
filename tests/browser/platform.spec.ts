@@ -59,6 +59,9 @@ test('homepage delivers all six cases without hydration or third-party assets', 
   await page.goto('/')
   await expect(page.locator('astro-island')).toHaveCount(0)
   await expect(page.locator('.project')).toHaveCount(6)
+  await expect(page.locator('.project .art > svg')).toHaveCount(6)
+  await expect(page.locator('.project .retrieval .thread').first()).toBeVisible()
+  await expect(page.locator('.project .sales .column').first()).toBeVisible()
   await expect(page.locator('.app-key')).toHaveCount(6)
   expect(
     await page.evaluate(() =>
@@ -75,7 +78,9 @@ test('recruiters can follow results, experience and the original CV', async ({
   isMobile,
 }) => {
   await page.goto('/')
-  await expect(page.locator('h1')).toHaveText(/Lead Frontend\s*Engineer/)
+  const headline = 'Lead Frontend Engineer | Frontend Platform Engineering'
+  await expect(page.locator('h1')).toHaveAccessibleName(headline)
+  await expect(page).toHaveTitle('Ali Sattarzadeh — ' + headline)
   await expect(page.locator('.project').first()).toHaveAttribute(
     'href',
     '/work/microfrontend-architecture',

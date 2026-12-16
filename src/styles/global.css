@@ -194,11 +194,29 @@ nav a:hover:after {
   font-size: clamp(58px, 5.8vw, 80px);
   line-height: 1.02;
 }
-.hero h1 span {
+.role-line {
+  display: flex;
+  align-items: center;
+  gap: 0.18em;
   color: #e24b06;
 }
-[data-theme='dark'] .hero h1 span {
+[data-theme='dark'] .role-line {
   color: var(--accent);
+}
+.role-line .separator {
+  font-size: 0.68em;
+  font-weight: 220;
+  letter-spacing: 0;
+  color: var(--border);
+}
+.role-line .specialty {
+  font-size: 0.33em;
+  font-weight: 560;
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  max-width: 9em;
+  text-wrap: wrap;
 }
 .btn:hover,
 .project:hover {
