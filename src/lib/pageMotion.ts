@@ -1,5 +1,3 @@
-import { animate } from 'motion/mini'
-
 const rows = [
   '.stats > div',
   '.skills > div',
@@ -20,6 +18,7 @@ const sections =
 
 export function setupMotion() {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  if (reduced.matches) return
   const observer = new IntersectionObserver(
     (entries) => {
       // Only stagger siblings that crossed the viewport in the same frame.
@@ -33,15 +32,9 @@ export function setupMotion() {
         const index = order.get(group) ?? 0
         order.set(group, index + 1)
         const delay = Math.min(index, 5) * 65
-        if (item.matches(rows)) {
+        if (item.matches(rows) || entry.boundingClientRect.top > 100) {
           item.style.setProperty('--row-delay', delay + 'ms')
           item.classList.add('row-enter')
-        } else if (entry.boundingClientRect.top > 100) {
-          animate(
-            item,
-            { transform: ['translateY(16px)', 'translateY(0px)'] },
-            { duration: 0.52, ease: [0.2, 0.8, 0.2, 1] },
-          )
         }
         item.classList.add('in-view')
       }

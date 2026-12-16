@@ -1,12 +1,12 @@
 export const profile = {
   name: 'Ali Sattarzadeh',
-  title: 'Frontend Engineering Lead',
+  title: 'Lead Frontend Engineer',
   company: 'Alibaba Travels',
-  role: 'Lead Frontend Engineer',
+  role: 'Lead Frontend Engineer & Frontend Chapter Lead',
   location: 'Mashhad, Iran',
   education: {
     degree: 'Bachelor of Science in Computer Science',
-    school: 'The Islamic Azad University',
+    school: 'Islamic Azad University (IAU)',
     location: 'Mashhad, Razavi Khorasan, Iran',
     years: '2016 – 2020',
   },
@@ -14,9 +14,10 @@ export const profile = {
   github: 'https://github.com/alisattarzadeh7',
   linkedin: 'https://www.linkedin.com/in/ali-sattarzadeh-3078151a1',
   email: 'alisattarzadeh71@gmail.com',
+  cvFilename: 'Ali_Sattarzadeh_Frontend_Engineering_Lead.pdf',
   cv: '/ali-sattarzadeh-cv.pdf',
   invitation:
-    'I’m open to international frontend engineering and leadership roles, including opportunities that involve relocation.',
+    'I’m open to international roles in frontend leadership and platform engineering, including relocation.',
 }
 export const contactLinks = [
   { name: 'GitHub', href: profile.github },
@@ -24,27 +25,43 @@ export const contactLinks = [
   { name: 'Email', href: profile.email && 'mailto:' + profile.email },
 ].filter((link) => link.href)
 export const impact = [
-  ['8+', 'Years of experience'],
-  ['5', 'Teams supported'],
-  ['20+', 'Engineers mentored'],
-  ['6', 'Independent micro-apps'],
+  ['6', 'Independent micro-apps', 'microfrontend-architecture'],
+  ['40+', 'A/B experiments', 'experimentation'],
+  ['+2 points', 'Homepage conversion', 'experimentation/#results'],
+  ['78%', 'Lower mobile p75 INP', 'web-performance'],
 ] as const
+
 export const expertise = [
-  ['Frontend engineering', 'TypeScript, React, Next.js, Astro, Vue.js and Nuxt.js'],
-  ['Frontend architecture', 'System design, microfrontends, server-side rendering and monorepos'],
-  ['Web performance', 'Core Web Vitals, web observability, bundle optimization and hydration'],
-  ['Design systems', 'Accessible components, Storybook, HeroUI, Tailwind CSS and CSS variables'],
   [
-    'Motion & visualization',
-    'Layout and gesture animations with Framer Motion, Chart.js, Apache ECharts and ApexCharts',
+    'Architecture & system design',
+    'Microfrontends, server-side rendering, monorepos, shared authentication and release boundaries',
   ],
   [
-    'Engineering leadership',
-    'Technical strategy, hiring, mentoring, performance reviews and career development',
+    'Growth & experimentation',
+    'GrowthBook, A/B testing, feature flags, audience targeting, progressive rollouts and conversion analysis',
   ],
-  ['Backend engineering', 'Node.js, Fastify, NestJS, FastAPI, Laravel and relational databases'],
-  ['AI engineering', 'Retrieval-augmented generation, semantic search, Qdrant, FastEmbed and MCP'],
-  ['Infrastructure', 'GitLab CI/CD, Docker and Kubernetes'],
+  [
+    'Performance engineering',
+    'Core Web Vitals, real user monitoring, bundle analysis, code splitting and React hydration',
+  ],
+  [
+    'Technical leadership',
+    'Technical strategy, engineering standards, hiring, mentoring, performance reviews and promotions',
+  ],
+  ['Frontend engineering', 'TypeScript, React, Next.js, Astro, Vue and Nuxt'],
+  [
+    'Design systems',
+    'Accessible interaction patterns, Storybook, HeroUI, Tailwind CSS and CSS variables',
+  ],
+  [
+    'Backend & infrastructure',
+    'Node.js, Fastify, NestJS, Laravel, Redis, GitLab CI/CD, Docker and Kubernetes',
+  ],
+  ['AI engineering', 'Python, FastAPI, retrieval-augmented generation, Qdrant, FastEmbed and MCP'],
+  [
+    'Motion & data visualization',
+    'Framer Motion, gesture and layout animation, Apache ECharts, Chart.js and ApexCharts',
+  ],
 ] as const
 
 export const selectedProjects = [
@@ -62,13 +79,6 @@ export const selectedProjects = [
       'I built a multilingual landing page platform for travel content. Reusable page builder components let editors assemble pages in a CMS, and server-side rendering made the content available to search engines in the initial HTML.',
     tools: ['Astro', 'React', 'TypeScript', 'SSR'],
   },
-  {
-    title: 'Offline Sales Management Platform',
-    year: 2024,
-    description:
-      'I developed the interfaces for order management, payment processing and role-based access. I used Pinia and TanStack Vue Query for state and data, with automated tests in Vitest and Cypress.',
-    tools: ['Vue 3', 'TypeScript', 'Pinia', 'TanStack Vue Query', 'Vitest', 'Cypress'],
-  },
 ] as const
 
 export const career = [
@@ -78,7 +88,7 @@ export const career = [
     role: profile.role,
     dates: 'Oct 2024 – Present',
     summary:
-      'I set frontend strategy and engineering standards across five teams and mentor 20+ frontend engineers. I oversee recruitment, technical interviews, performance reviews and promotion decisions, and develop individual career plans with engineers.',
+      'I set technical strategy and engineering standards across five product teams. Alongside hands-on work on the platform, I mentor 20+ engineers, lead technical interviews and oversee performance reviews, promotions and individual career plans.',
   },
   {
     company: profile.company,
@@ -86,7 +96,7 @@ export const career = [
     role: 'Senior Frontend Developer',
     dates: 'Jun 2023 – Oct 2024',
     summary:
-      'I joined Alibaba Travels as a senior developer in June 2023 and was promoted to Lead Frontend Engineer in October 2024.',
+      'I designed frontend architecture and built reusable interfaces for travel products. Alibaba Travels promoted me to Lead Frontend Engineer in October 2024.',
   },
   {
     company: 'Hotelian.com',
@@ -107,7 +117,7 @@ export const career = [
 ]
 export const fieldData = {
   before: { period: 'Jun 14 – Jul 11', LCP: 4587, INP: 822, CLS: 0.33 },
-  after: { period: 'Nov 8 – Dec 5', LCP: 1501, INP: 178, CLS: 0 },
+  after: { period: 'Nov 8 – Dec 5', LCP: 1501, INP: 180, CLS: 0 },
 } as const
 export const vitals = [
   {

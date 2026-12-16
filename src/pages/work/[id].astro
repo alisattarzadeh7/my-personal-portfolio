@@ -3,6 +3,8 @@ import { getCollection, render, type CollectionEntry } from 'astro:content'
 import Reader from '../../layouts/Reader.astro'
 import Vitals from '../../components/interactive/Vitals.astro'
 import Playground from '../../components/interactive/Playground'
+import Experiment from '../../components/interactive/Experiment.astro'
+import Sales from '../../components/interactive/Sales.astro'
 import Diagram from '../../components/Diagram.astro'
 import { ArrowRight } from 'lucide-react'
 export async function getStaticPaths() {
@@ -24,6 +26,8 @@ const { title, description, tools, visual, topic } = entry.data
 <Reader {title} {description} {headings} {tools} info={'Case study · ' + topic} section="work">
   <Fragment slot="showcase">{visual === 'performance' && <Vitals />}</Fragment>
   <Fragment slot="demo">
+    {visual === 'experiment' && <Experiment />}
+    {visual === 'sales' && <Sales />}
     {visual === 'design' && <Playground client:load />}
     {(visual === 'stack' || visual === 'retrieval') && <Diagram kind={visual} />}
   </Fragment>

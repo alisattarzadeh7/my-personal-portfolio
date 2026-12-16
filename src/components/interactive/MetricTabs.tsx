@@ -10,7 +10,8 @@ export default function MetricTabs({ names }: { names: string[] }) {
 
   // Match a selection made before hydration or restored on browser navigation.
   useEffect(() => {
-    const sync = () => setActive(group.current?.querySelector<HTMLInputElement>(':checked')?.value ?? defaultMetric)
+    const sync = () =>
+      setActive(group.current?.querySelector<HTMLInputElement>(':checked')?.value ?? defaultMetric)
     sync()
     window.addEventListener('pageshow', sync)
     return () => window.removeEventListener('pageshow', sync)

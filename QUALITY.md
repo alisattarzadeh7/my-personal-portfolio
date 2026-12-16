@@ -1,5 +1,41 @@
 # Local production review
 
+## Recruiter profile and orange theme · 16 December 2026
+
+Lighthouse 13.8.0 simulated mobile navigations against the production build on port 4386. All pages scored 100 for accessibility, best practices and SEO. Each case study had one run.
+
+| Route | Performance | LCP | CLS | Total blocking time | Transfer |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| / (first run) | 86 | 0.8 s | 0 | 530 ms | 71 KiB |
+| / (three repeat runs) | 100 each | 0.8 s | 0 | 0 ms | 71 KiB |
+| /work/microfrontend-architecture/ | 100 | 0.9 s | 0 | 0 ms | 65 KiB |
+| /work/experimentation/ | 100 | 0.9 s | 0 | 0 ms | 65 KiB |
+| /work/web-performance/ | 100 | 0.9 s | 0 | 0 ms | 179 KiB |
+
+Lighthouse could not attribute the two longest tasks in the first homepage run to page code. Three consecutive reruns of the same build showed no blocking time. Check again on the deployed host. The performance demo still loads React and Motion, with an estimated 68 KiB of JavaScript unused during initial navigation.
+
+In a separate mobile Chrome interaction check with 4× CPU slowdown, the longest recorded durations were 104 ms for homepage controls, 48 ms for rollout changes and 40 ms for order search and reset. These are individual lab interactions. Real-user INP and field percentiles remain unmeasured.
+
+All 26 Playwright tests, 3 unit tests, Astro check and ESLint passed. The homepage had no horizontal overflow at 16 widths from 320 to 1920 px. The built résumé matches the supplied PDF byte for byte. The profile README links to the new case study routes, so deploy the site before publishing those links.
+
+## Profile and six-app illustration · 16 December 2026
+
+One Lighthouse 13.8.0 simulated mobile navigation per route against the local production preview on port 4386. Each page scored 100 for Performance, Accessibility, Best Practices and SEO.
+
+| Route | FCP | LCP | CLS | Total blocking time | Transfer |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| / | 0.8 s | 0.8 s | 0 | 0 ms | 71 KiB |
+| /work/experimentation/ | 0.9 s | 0.9 s | 0 | 0 ms | 65 KiB |
+| /work/offline-sales/ | 0.9 s | 0.9 s | 0 | 0 ms | 65 KiB |
+| /work/web-performance/ | 0.9 s | 0.9 s | 0 | 0 ms | 179 KiB |
+| /work/design-system/ | 0.9 s | 0.9 s | 0 | 0 ms | 177 KiB |
+
+Chrome identified the homepage heading as the LCP element. Initial stack sizing now runs in ResizeObserver. The final trace no longer flagged the forced layout found in the first pass. All homepage assets came from the same origin. The two React demos still have an estimated 62–68 KiB of JavaScript unused on initial load. Those bundles are confined to their case studies.
+
+A separate headless Chrome check used a 390 × 844 touch viewport and 4× CPU slowdown. The maximum observed Event Timing duration per interaction was 80 ms on the homepage (stack, navigation and theme), 48 ms for rollout changes and 40 ms for sales search and reset. The observer used a 16 ms reporting threshold. These are controlled samples. Deployed visitor INP and p75 vitals remain unknown.
+
+Astro produced twelve content pages and a custom 404. Astro check, ESLint, three unit tests and all 24 Playwright tests passed. The browser suite includes keyboard input, reduced motion, both themes, sample data filtering, rollout changes without JavaScript, an axe scan of all content routes and a check for third-party homepage resources.
+
 ## Portrait and animation update · 14 December 2026
 
 One Lighthouse 13.8.0 simulated mobile navigation per page on the local production preview, port 4332. Both pages scored 100 each for Performance, Accessibility, Best Practices and SEO.

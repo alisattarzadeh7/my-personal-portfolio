@@ -1,15 +1,15 @@
 ---
-title: AI Engineering Knowledge Platform
-topic: Developer tools
-order: 4
+title: Engineering Knowledge Search
+topic: AI engineering
+order: 5
 visual: retrieval
 tools: [Python, FastAPI, Qdrant, MCP, FastEmbed]
-description: I built an internal knowledge platform that supports 50+ technical staff with semantic search and context-aware retrieval of engineering documentation.
+description: I built a retrieval system that helps 50+ technical staff find engineering decisions and documentation inside their coding tools.
 ---
 
 ## Overview
 
-When I work in an unfamiliar part of a codebase, the hard part is often finding the decision that explains the code. In 2026, I designed and built an internal platform at Alibaba Travels that uses retrieval-augmented generation (RAG) to bring engineering documentation and repository context into AI coding tools.
+When I work in an unfamiliar part of a codebase, the hard part is often finding the decision that explains the code. I designed and built an internal platform at Alibaba Travels that uses retrieval-augmented generation (RAG) to bring engineering documentation and repository context into AI coding tools.
 
 ## Engineering challenge
 

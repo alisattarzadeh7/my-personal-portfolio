@@ -1,0 +1,224 @@
+---
+import { BedDouble, Plane, Search, TrainFront } from 'lucide-react'
+
+const orders = [
+  { id: '4872', city: 'Shiraz', icon: Plane, payment: 'Pending' },
+  { id: '4871', city: 'Mashhad', icon: TrainFront, payment: 'Paid' },
+  { id: '4870', city: 'Shiraz', icon: BedDouble, payment: 'Paid' },
+  { id: '4869', city: 'Tehran', icon: Plane, payment: 'Pending' },
+]
+---
+
+<section class="demo sales" aria-labelledby="sales-title">
+  <p class="eyebrow">Sample data</p>
+  <div class="summary">
+    <h2 id="sales-title">Order desk</h2>
+    <output aria-live="polite">{orders.length} of {orders.length} orders</output>
+  </div>
+  <div class="filters">
+    <label>
+      <Search size={17} aria-hidden />
+      <input
+        type="search"
+        aria-label="Search by city or order number"
+        placeholder="City or order number"
+      />
+    </label>
+    <select aria-label="Payment status">
+      <option value="">All payments</option>
+      <option>Pending</option>
+      <option>Paid</option>
+    </select>
+    <button type="button">Clear all</button>
+  </div>
+  <div class="results">
+    <ul aria-label="Sample travel orders">
+      {
+        orders.map(({ id, city, icon: Icon, payment }) => (
+          <li data-order={id} data-city={city} data-payment={payment}>
+            <Icon size={19} aria-hidden />
+            <span>{city}</span>
+            <code>#{id}</code>
+            <span class="payment">{payment}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <p hidden>No matching orders. Try another city or clear the filters.</p>
+  </div>
+</section>
+
+<script>
+  for (const desk of document.querySelectorAll<HTMLElement>('.sales')) {
+    const search = desk.querySelector('input')!
+    const payment = desk.querySelector('select')!
+    const rows = desk.querySelectorAll('li')
+    const count = desk.querySelector('output')!
+    const empty = desk.querySelector<HTMLElement>('.results p')!
+    function filterOrders() {
+      const term = search.value.trim().toLowerCase()
+      let visible = 0
+      for (const row of rows) {
+        const match =
+          row.dataset.city!.toLowerCase().includes(term) || ('#' + row.dataset.order).includes(term)
+        row.hidden = !match || (!!payment.value && row.dataset.payment !== payment.value)
+        if (!row.hidden) visible++
+      }
+      count.value = visible + ' of ' + rows.length + ' orders'
+      empty.hidden = visible !== 0
+    }
+    search.addEventListener('input', filterOrders)
+    payment.addEventListener('change', filterOrders)
+    desk.querySelector('button')!.onclick = () => {
+      search.value = payment.value = ''
+      filterOrders()
+      search.focus()
+    }
+    window.addEventListener('pageshow', filterOrders)
+  }
+</script>
+
+<style>
+  .sales {
+    container-type: inline-size;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .summary,
+  .filters,
+  li:not([hidden]),
+  .payment {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .summary {
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  output,
+  code,
+  .results p {
+    color: var(--sub);
+    font-size: 13px;
+  }
+  .filters {
+    margin-block: 22px 14px;
+    flex-wrap: wrap;
+  }
+  @media (scripting: none) {
+    .filters {
+      display: none;
+    }
+  }
+  label {
+    flex: 1 1 216px;
+    min-width: 0;
+    position: relative;
+  }
+  label :global(svg) {
+    position: absolute;
+    left: 12px;
+    top: 13px;
+    color: var(--sub);
+    pointer-events: none;
+  }
+  input,
+  select {
+    background: var(--panel);
+    border: 1px solid var(--sub);
+    border-radius: 9px;
+    height: 44px;
+    padding-inline: 10px;
+  }
+  input {
+    width: 100%;
+    padding-left: 38px;
+  }
+  input::placeholder {
+    color: var(--sub);
+    opacity: 1;
+  }
+  select {
+    cursor: pointer;
+    flex: 1 0 auto;
+  }
+  button {
+    color: var(--link);
+    font-weight: 600;
+    min-height: 44px;
+    padding-inline: 4px;
+  }
+  button:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .results {
+    min-height: 232px;
+  }
+  li {
+    height: 58px;
+    border-top: 1px solid var(--line);
+    font-weight: 580;
+  }
+  li :global(svg) {
+    color: var(--link);
+  }
+  code {
+    font-weight: 400;
+  }
+  .payment {
+    margin-left: auto;
+    gap: 7px;
+    color: var(--link);
+    font-size: 13px;
+  }
+  .payment::before {
+    content: '';
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    width: 8px;
+    height: 8px;
+  }
+  [data-payment='Paid'] .payment {
+    color: #292929;
+  }
+  :global([data-theme='dark']) [data-payment='Paid'] .payment {
+    color: #ffffff;
+  }
+  [data-payment='Paid'] .payment::before {
+    background: currentColor;
+    box-shadow: 0 0 0 4px #80808025;
+  }
+  .results p {
+    padding-top: 32px;
+    text-align: center;
+  }
+  @container (width < 440px) {
+    label {
+      flex-basis: 100%;
+    }
+    li:not([hidden]) {
+      gap: 7px;
+    }
+    input,
+    select {
+      font-size: 16px;
+    }
+  }
+  @container (width < 300px) {
+    li :global(svg) {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    li:not([hidden]) {
+      animation: show-order 0.3s ease-out;
+    }
+    @keyframes show-order {
+      from {
+        transform: translateY(5px);
+      }
+    }
+  }
+</style>

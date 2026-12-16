@@ -1,48 +1,38 @@
 ---
-title: Microfrontend Architecture
-topic: Frontend architecture
+title: From Monolith to Microfrontends
+topic: Architecture & system design
 visual: stack
-order: 2
+order: 1
 tools: [Astro, Fastify, React, TypeScript, SSR]
-description: I designed and led the migration from a monolith to six independently deployable micro-apps so five teams could release independently.
+description: I designed the Astro and Fastify platform and led the migration to six micro-apps. Five teams can now release independently while sharing authentication and server rendering.
 ---
 
-## Overview
+## The release problem
 
-At Alibaba Travels, I led the move from one frontend application to six independently deployable micro-applications. The engineering question was where a team could safely make a change without coordinating a release with its neighbors.
+A change to a hotel search filter should be a decision for the team that owns hotel search. In a monolith, that change travels in the same release as unrelated work. Even a rollback can affect other teams.
 
-## Engineering challenge
+At Alibaba Travels, I owned the architecture and led the migration. In 2025, I built the shared platform around **Astro and Fastify**. The result was **six independently deployable micro-apps** across five teams.
 
-A monolith offers one dependency graph and one place to integrate changes. It also ties unrelated product changes to the same deployment. Splitting folders or creating more packages can clarify ownership while leaving that release constraint intact.
+## Where I drew the boundaries
 
-## Constraints
+I split responsibilities according to what needed to change together.
 
-The browser still presents a single product. Server-rendered HTML must agree with the first client render. Navigation, authentication and common controls need consistent behavior even when applications ship at different times.
+- **Product teams** own the interfaces and behavior of each journey. Each micro-app can ship on its own.
+- **The platform** handles server rendering, authentication, analytics, feature flags and progressive web app capabilities. A traveler should stay signed in as they move between products.
+- **The design system** provides [shared React components](/work/design-system/) for interactions like dialogs and form controls. The team building a booking flow still decides when a dialog should open and what happens after confirmation.
 
-## Investigation and technical reasoning
+## Following a request
 
-A useful way to test a boundary is to imagine rolling one side back. Can yesterday’s application still render inside today’s shell? If the shell needs to know about every new feature state, a separate build buys little autonomy.
+Consider a traveler opening a landing page. Fastify handles the request. The Astro shell composes the initial HTML with the selected application's server output. React then makes the interactive parts of the page usable in the browser.
 
-I favor boundaries around complete user journeys with a clear owner. Sharing a button is relatively cheap. Sharing the state of a half-completed workflow across deployments creates a protocol that every release must respect.
+The handoff matters when an experiment changes the search form. The server and browser need to agree on which version to show. Otherwise, the form can change just as someone starts typing. I synchronized [GrowthBook evaluation across the six apps](/work/experimentation/) so an experiment could span that boundary.
 
-## Architecture
+## The cost of sharing code
 
-In 2025, I designed and built an orchestration platform using Astro and Fastify. It combined server-side rendering (SSR) with shared authentication, feature flags, analytics and progressive web app capabilities. The micro-apps used React, TypeScript and shared frontend packages. The diagram illustrates the responsibilities of these layers at a high level.
+A shared dependency can reduce duplicate downloads. It can also force two teams to upgrade together. My first question in a design review is whether both apps need the same live instance or just the same interface. A date picker is a good candidate for a reusable package. A half-completed reservation needs a much more deliberate agreement about state.
 
-In this model Fastify handles a request, and the Astro shell composes the initial document with the selected application’s server output. React hydrates the interactive regions. The server and browser need a consistent view of initial props and compatible assets, or React may have to rebuild part of the tree.
+Server composition raises a similar performance question. If the shell waits for every fragment, a secondary panel can delay the search form. I look at [mobile loading and interaction data](/work/web-performance/) together to decide which work belongs on the initial path.
 
-Shared authentication provides a consistent session boundary. Shared components provide familiar controls. Versioning those dependencies lets teams adopt compatible changes on their own schedules.
+## How I review a release
 
-## Engineering tradeoffs
-
-Independent releases introduce version skew. Bundling a dependency per app simplifies isolation but can increase transfer and execution costs. Sharing it at runtime saves bytes while tightening compatibility requirements. I would start by measuring duplication on a real journey and identifying which dependencies require a single instance.
-
-SSR also makes latency a composition problem. If the shell waits for every fragment, a slow secondary region can delay critical content. Each boundary needs an explicit answer about what the page can render when that region is unavailable.
-
-## Results
-
-Six micro-applications can be deployed independently. Multiple teams can deliver changes within those boundaries while continuing to use shared frontend infrastructure.
-
-## Lessons learned
-
-The most revealing design review is a release rehearsal. Take one breaking change, write down the order in which the consumer and provider can ship, and reverse it. Wherever the order is mandatory, there is still coordination to design for.
+I ask the team to walk through one change in both directions. Can the new app run with the current shell? If we roll the app back, will yesterday's version still render? Wherever a fixed release order is necessary, the teams still have a dependency to manage.

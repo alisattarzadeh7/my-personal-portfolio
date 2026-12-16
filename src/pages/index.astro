@@ -9,10 +9,10 @@ import Stack from '../components/interactive/Stack'
 import { profile as p, impact, expertise } from '../config/profile'
 import {
   ArrowUpRight,
-  CalendarDays,
-  Users,
-  GraduationCap,
   Boxes,
+  FlaskConical,
+  TrendingUp,
+  Gauge,
   CodeXml,
   Layers,
   Activity,
@@ -21,41 +21,41 @@ import {
   Compass,
   ChartSpline,
   BrainCircuit,
-  Server,
+  Split,
 } from 'lucide-react'
-const symbols = [CalendarDays, Users, GraduationCap, Boxes]
+const symbols = [Boxes, FlaskConical, TrendingUp, Gauge]
 const skills = [
-  CodeXml,
   Layers,
+  Split,
   Activity,
-  Component,
-  ChartSpline,
   Compass,
+  CodeXml,
+  Component,
   Database,
   BrainCircuit,
-  Server,
+  ChartSpline,
 ]
 ---
 
 <Site
   title={p.name}
-  description="Ali Sattarzadeh leads frontend architecture across five teams at Alibaba Travels. Explore his work in React, microfrontends, design systems and web performance."
+  description="Ali Sattarzadeh, Lead Frontend Engineer at Alibaba Travels. 8+ years in software engineering. Explore architecture, system design, growth and web performance."
 >
   <section class="hero">
     <div class="intro">
       <a class="identity" href="/about">
         <Portrait compact />
         <div>
-          <strong>{p.name} <ArrowUpRight size={16} aria-hidden /></strong><span class="eyebrow"
-            >{p.title}</span
-          >
+          <strong>{p.name} <ArrowUpRight size={16} aria-hidden /></strong>
+          <span class="location">8+ years in software <span>·</span> Open to relocation</span>
         </div>
       </a>
-      <h1>Building scalable<br />frontend systems<br />that <span>perform.</span></h1>
+      <h1>Lead Frontend<br /><span>Engineer.</span></h1>
       <p class="lede">
-        I lead frontend architecture across five teams at <strong>{p.company}</strong>, where I
-        mentor 20+ engineers and build shared platforms, design systems and faster travel
-        experiences.
+        At <strong>{p.company}</strong>, I lead frontend architecture across <strong
+          >five product teams</strong
+        > and mentor 20+ engineers. I design the systems our teams use to ship independently, run growth
+        experiments and improve mobile performance.
       </p>
       <Actions home />
     </div>
@@ -65,19 +65,24 @@ const skills = [
       setupStack(document.querySelector<HTMLButtonElement>('.assembly')!)
     </script>
   </section>
-  <dl class="stats" aria-label="Engineering impact">
+  <dl class="stats" aria-label="Results at Alibaba Travels">
     {
-      impact.map(([value, label], i) => {
+      impact.map(([value, label, slug], i) => {
         const Icon = symbols[i]!
         return (
           <div>
-            <>
-              <dt>{label}</dt>
-              <dd>
-                <Icon aria-hidden strokeWidth={1.7} size={27} />
-                {value}
-              </dd>
-            </>
+            <dt>
+              <a href={'/work/' + slug}>
+                <>
+                  <span>{label}</span>
+                  <ArrowUpRight size={15} aria-hidden />
+                </>
+              </a>
+            </dt>
+            <dd>
+              <Icon aria-hidden strokeWidth={1.7} size={27} />
+              {value}
+            </dd>
           </div>
         )
       })
@@ -85,9 +90,10 @@ const skills = [
   </dl>
   <section class="block-section" id="work">
     <div class="section-title">
-      <h2>Featured work</h2><a href="/work">View all work <ArrowUpRight size={17} /></a>
-    </div><Projects />
+      <h2>Selected work</h2><a href="/work">All work <ArrowUpRight size={17} /></a>
+    </div><Projects featured />
   </section>
+  <Timeline />
   <section class="block-section">
     <h2>Technical expertise</h2><div
       class="skills grid sm:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-9"
@@ -97,16 +103,14 @@ const skills = [
           const Icon = skills[i]!
           return (
             <div data-reveal>
-              <>
-                <Icon aria-hidden />
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </>
+              <Icon aria-hidden />
+              <h3>{title}</h3>
+              <p>{text}</p>
             </div>
           )
         })
       }
     </div>
   </section>
-  <Timeline /><Contact /></Site
->
+  <Contact />
+</Site>

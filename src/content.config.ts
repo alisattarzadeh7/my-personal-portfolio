@@ -9,7 +9,9 @@ export const collections = {
       order: z.number(),
       tools: z.array(z.string()),
       topic: z.string(),
-      visual: z.enum(['performance', 'stack', 'design', 'retrieval']).optional(),
+      visual: z
+        .enum(['performance', 'stack', 'design', 'retrieval', 'experiment', 'sales'])
+        .optional(),
     }),
   }),
   writing: defineCollection({

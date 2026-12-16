@@ -160,26 +160,26 @@ pre {
   color: var(--ink);
 }
 [data-preview='light'] {
-  --ink: #191a1c;
-  --panel: #f6f6f4;
+  --ink: #161616;
+  --panel: #f7f7f6;
   --reverse: white;
   --grid: #ccc;
   --border: #aaa;
   --paper: white;
-  --link: #b83a04;
+  --link: #b33a04;
 }
 [data-preview='dark'] {
   --ink: #fff;
-  --panel: #202124;
-  --reverse: #191a1c;
+  --panel: #1c1c1c;
+  --reverse: #161616;
   --grid: #555;
   --border: #777;
-  --paper: #202124;
-  --link: #ff895a;
+  --paper: #1c1c1c;
+  --link: #ff9563;
 }
 .demo pre {
-  background: #1e2025;
-  color: #ffcfab;
+  background: #1c1c1c;
+  color: #ffc29f;
   margin-top: 16px;
 }
 dialog {

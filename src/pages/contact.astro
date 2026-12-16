@@ -25,7 +25,7 @@ import { ArrowUpRight, Download } from 'lucide-react'
     }
     {
       p.cv && (
-        <a href={p.cv} download>
+        <a href={p.cv} download={p.cvFilename}>
           Download CV <Download />
         </a>
       )

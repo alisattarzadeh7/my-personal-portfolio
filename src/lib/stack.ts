@@ -53,9 +53,12 @@ export function setupStack(stack: HTMLButtonElement) {
   }
   window.addEventListener('scroll', onScroll, { passive: true })
   window.addEventListener('resize', measure)
-  window.addEventListener('pageshow', measure)
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) measure()
+  })
+  // The observer also delivers the initial size after layout. Reading offsetTop
+  // synchronously while parsing the page would force an extra layout pass.
   new ResizeObserver(measure).observe(stack.closest('.hero') ?? stack)
-  measure()
 
   let frame = 0
 

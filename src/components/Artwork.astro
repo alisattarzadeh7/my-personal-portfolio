@@ -5,55 +5,110 @@ const { kind } = Astro.props
 <div class={'art ' + kind} aria-hidden="true">
   <svg viewBox="0 0 480 185" fill="none">
     {
-      kind === 'performance' ? (
+      kind === 'performance' && (
         <>
-          {Array.from({ length: 51 }, (_, i) => (
-            <path
-              d={`M240 169v-${i % 5 === 0 ? 18 : 9}`}
-              stroke={i < 36 ? '#fe5817' : '#aaabae'}
-              stroke-width="2.8"
-              transform={`rotate(${i * 3.6 - 90} 240 169) translate(0 -113)`}
-            />
-          ))}
-          <path d="M92 169a148 148 0 0 1 296 0" stroke="#999" stroke-dasharray="1 5" />
-          <>
-            <path
-              class="needle"
-              d="M240 169L320 106"
-              stroke="currentColor"
-              stroke-width="5"
-              stroke-linecap="round"
-            />
-            <circle cx="240" cy="169" r="13" fill="#ff5c14" stroke="white" stroke-width="4" />
-          </>
+          <defs>
+            <linearGradient id="dial">
+              <>
+                <stop stop-color="#eb4200" />
+                <stop offset=".56" stop-color="#ff7a22" />
+                <stop offset="1" stop-color="#ffc88c" />
+              </>
+            </linearGradient>
+          </defs>
+          <path d="M104 161a136 136 0 0 1 272 0" stroke="#b0b0b0" stroke-dasharray="1 5" />
+          <path
+            d="M119 161a121 121 0 0 1 242 0"
+            stroke="#555555"
+            stroke-width="17"
+            stroke-dasharray="3 4.6"
+          />
+          <path
+            d="M119 161a121 121 0 0 1 242 0"
+            stroke="url(#dial)"
+            stroke-width="17"
+            stroke-dasharray="3 4.6"
+            pathLength="380"
+            class="arc"
+          />
+          <path d="M138 161a102 102 0 0 1 204 0" stroke="#ffa765" opacity=".5" />
+          <g class="needle">
+            <path d="M235 157L312 91L245 166Z" fill="white" />
+            <circle cx="240" cy="161" r="11" fill="#101010" stroke="#ff6d22" stroke-width="5" />
+            <circle cx="312" cy="91" r="4" fill="#ffa33f" />
+          </g>
         </>
-      ) : kind === 'stack' ? (
+      )
+    }
+    {
+      kind === 'stack' && (
         <>
           {[0, 1, 2].map((n) => (
-            <g class="tier" transform={`translate(240 ${139 - n * 45}) scale(1 .46) rotate(45)`}>
-              {[-1, 0, 1].map((x) =>
-                [-1, 0, 1].map((y) => (
+            <g class="tier" transform={`translate(240 ${136 - n * 43}) scale(1 .43) rotate(45)`}>
+              <rect
+                x="-72"
+                y="-72"
+                width="144"
+                height="144"
+                rx="16"
+                fill={['#222222', '#f95510', '#d6d6d6'][n]}
+              />
+              {n === 2 &&
+                [0, 1, 2, 3, 4, 5].map((i) => (
                   <rect
-                    x={x * 48 - 22}
-                    y={y * 48 - 22}
+                    x={(i % 3) * 48 - 70}
+                    y={i < 3 ? -70 : 2}
                     width="44"
-                    height="44"
-                    rx="6"
-                    fill={
-                      n === 1 || (n === 2 && x === 0 && y === 0)
-                        ? '#ff6021'
-                        : n
-                          ? '#f7f7f7'
-                          : '#303134'
-                    }
-                    stroke="#999"
+                    height="68"
+                    rx="10"
+                    fill={i === 1 ? '#ff8435' : 'white'}
+                    stroke="#ababab"
+                    stroke-width="2"
                   />
-                )),
-              )}
+                ))}
             </g>
           ))}
         </>
-      ) : kind === 'design' ? (
+      )
+    }
+    {
+      kind === 'experiment' && (
+        <>
+          <g stroke="#8e8e8e" stroke-width="2">
+            <path class="thread" d="M0 92H66C119 92 89 47 150 47H330C390 47 365 92 414 92H480" />
+            <path class="thread" d="M0 92H66C119 92 89 137 150 137H330C390 137 365 92 414 92H480" />
+          </g>
+          {['A', 'B'].map((letter, i) => (
+            <g transform={`translate(240 ${i ? 137 : 47})`}>
+              <g class={'sample sample-' + letter}>
+                <rect
+                  x="-74"
+                  y="-30"
+                  width="148"
+                  height="60"
+                  rx="15"
+                  fill={i ? '#ff7933' : '#171717'}
+                />
+                <text x="-54" y="9" font-size="26" font-weight="700" fill={i ? '#191919' : 'white'}>
+                  {letter}
+                </text>
+                <path
+                  d="M-12 -7H49M-12 7H23"
+                  stroke={i ? '#6b2200' : '#c7c7c7'}
+                  stroke-width="6"
+                  stroke-linecap="round"
+                />
+              </g>
+            </g>
+          ))}
+          {[75, 405].map((x) => (
+            <circle cx={x} cy="92" r="6" fill="#2a2a2a" stroke="white" stroke-width="2" />
+          ))}
+        </>
+      )
+    }
+    {
+      kind === 'design' && (
         <>
           {['Aa', '✓', '↗'].map((s, i) => (
             <g class="tile" transform={`translate(${135 + 105 * i} 92) rotate(${(i - 1) * 10})`}>
@@ -63,13 +118,20 @@ const { kind } = Astro.props
                 width="90"
                 height="90"
                 rx="22"
-                fill={['white', '#fc5b19', '#242528'][i]}
-                stroke="#0002"
+                fill={['#ffffff', '#f45b16', '#d1d1d1'][i]}
+              />
+              <rect
+                x="-39"
+                y="-39"
+                width="78"
+                height="78"
+                rx="17"
+                stroke={i === 1 ? '#ffffff55' : '#00000033'}
               />
               <text
                 y="13"
                 text-anchor="middle"
-                fill={i ? 'white' : '#222'}
+                fill={i === 1 ? 'white' : '#191919'}
                 font-size="38"
                 font-weight="600"
               >
@@ -78,18 +140,87 @@ const { kind } = Astro.props
             </g>
           ))}
         </>
-      ) : (
+      )
+    }
+    {
+      kind === 'retrieval' && (
         <>
-          {Array.from({ length: 22 }, (_, i) => (
+          {Array.from({ length: 18 }, (_, i) => (
             <path
               class="thread"
-              d={`M30 ${15 + i * 7}C190 ${150 - i * 9} 210 ${240 - i * 12} 330 92S420 ${160 - i * 4} 480 ${170 - i * 7}`}
-              stroke={i % 4 ? '#85878b' : '#fe5515'}
+              d={`M0 ${15 + i * 9}C190 ${150 - i * 10} 210 ${240 - i * 14} 330 92S420 ${160 - i * 5} 480 ${170 - i * 9}`}
+              stroke={i % 4 ? '#f5814a' : '#ffffff'}
             />
           ))}
-          <circle cx="330" cy="92" r="12" fill="#ff5812" stroke="white" stroke-width="4" />
+          <circle cx="330" cy="92" r="11" fill="#181818" stroke="#ff6c20" stroke-width="4" />
+        </>
+      )
+    }
+    {
+      kind === 'sales' && (
+        <>
+          <rect x="95" y="22" width="290" height="142" rx="16" fill="#fff" stroke="#cccccc" />
+          <path d="M95 51H385" stroke="#dedede" />
+          {[114, 126, 138].map((x) => (
+            <circle cx={x} cy="37" r="3.5" fill="#ff6c20" />
+          ))}
+          <path d="M119 141H359M119 108H359M119 75H359" stroke="#d4d4d4" stroke-dasharray="3 4" />
+          {[29, 51, 34, 58, 46, 70, 55, 78].map((h, i) => (
+            <rect
+              class="column"
+              style={`--index:${i}`}
+              x={125 + i * 30}
+              y={141 - h}
+              width="18"
+              height={h}
+              rx="4"
+              fill={i === 7 ? '#f45b16' : '#313131'}
+            />
+          ))}
         </>
       )
     }
   </svg>
 </div>
+<style>
+  .art {
+    --grid: #c2c2c2;
+    background: radial-gradient(ellipse at center, #e5e5e5, #f5f5f5);
+  }
+  .performance,
+  .design,
+  .retrieval {
+    --grid: #454545;
+    background: radial-gradient(ellipse at bottom, #353535, #141414 76%);
+  }
+  .arc {
+    clip-path: polygon(0 0, 100% 0, 100% 34%, 50% 90%, 0 100%);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .sample {
+      transition: translate 0.48s cubic-bezier(0.2, 1.3, 0.32, 1);
+    }
+    :global(.project:is(:hover, :focus-visible)) .sample-A {
+      translate: -16px 0;
+    }
+    :global(.project:is(:hover, :focus-visible)) .sample-B {
+      translate: 16px 0;
+    }
+    .column {
+      transform-origin: center bottom;
+      transform-box: fill-box;
+      transition: scale 0.4s calc(var(--index) * 25ms);
+    }
+    :global(.project.in-view) .column {
+      animation: grow 0.55s calc(var(--index) * 50ms) backwards;
+    }
+    :global(.project:is(:hover, :focus-visible)) .column:nth-of-type(even) {
+      scale: 1 0.74;
+    }
+    @keyframes grow {
+      from {
+        transform: scaleY(0.08);
+      }
+    }
+  }
+</style>

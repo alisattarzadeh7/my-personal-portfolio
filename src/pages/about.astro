@@ -16,40 +16,47 @@ import { profile } from '../config/profile'
     <div class="page-head">
       <p class="eyebrow">About me</p><h1>I’m Ali Sattarzadeh<span>.</span></h1>
       <p class="lede">
-        I’m based in {profile.location}, with over eight years in software engineering. As {
-          profile.role
-        } at {profile.company}, I set the frontend strategy for five engineering teams.
+        I’m based in {profile.location}, with over eight years in software engineering. I lead the
+        frontend chapter at {profile.company}, where I set technical direction across five product
+        teams and still write production code.
       </p><Actions />
     </div><div class="portrait-frame"><Portrait /></div>
   </div>
   <div class="prose max-w-[710px] mb-16">
+    <h2>What I own at Alibaba Travels</h2>
+    <p>
+      I mentor 20+ engineers. I oversee hiring, technical interviews, performance reviews and
+      promotions. I also work with engineers on individual career plans. In design reviews, I want
+      the engineer closest to the problem to explain the options and the cost of changing course.
+    </p>
+    <h2>How I approach system design</h2>
+    <p>
+      I start with a change a product team wants to release. Who needs to coordinate it? Can that
+      team roll it back on its own? Those questions shaped the <a
+        href="/work/microfrontend-architecture">move from a monolith to six micro-apps</a
+      >. I built the Astro and Fastify platform for server rendering and shared services, and a <a
+        href="/work/design-system">React design system</a
+      >
+      that all five teams adopted.
+    </p>
+    <h2>Growth and performance</h2>
+    <p>
+      I worked with product teams to define hypotheses, choose success metrics and analyze results.
+      Our <a href="/work/experimentation">GrowthBook platform</a> supported 40+ A/B experiments. Homepage
+      experiments contributed to a two-percentage-point increase in conversion.
+    </p>
+    <p>
+      I also led <a href="/work/web-performance"
+        >performance work on the homepage and landing pages</a
+      >. On one production landing page, mobile p75 load time for the largest element fell from 4.6
+      to 1.5 seconds. Interaction latency fell from 822 to 180 ms.
+    </p>
     <h2>From transactions to travel</h2>
     <p>
-      I started in full stack engineering, working on exchange software. Building both wallet
-      interfaces and the systems behind them made me interested in what happens between a click and
-      a trustworthy result. I carried that question into travel booking, where a search, a
-      reservation and a payment each have a different cost of failure.
-    </p>
-    <h2>How I approach architecture</h2>
-    <p>
-      I like to start with a change a team needs to make. Who has to coordinate it? How much
-      JavaScript does it add to a traveler’s phone? Can the team undo the release on its own? Those
-      questions connect the shape of the codebase to the people building and using it.
-    </p>
-    <h2>Leading across teams</h2>
-    <p>
-      I mentor 20+ frontend engineers. I oversee hiring, interviews, performance reviews and
-      promotion decisions, and work with each engineer on a career development plan. In a technical
-      discussion, I want the person closest to the problem to be able to explain the alternatives
-      and make a decision. A shared standard is useful when it makes that next decision easier.
-    </p>
-    <h2>Why I build developer tools</h2>
-    <p>
-      As teams grow, a lot of engineering time goes into rediscovering context. I’m interested in
-      making that knowledge easier to find, whether it’s a component example in Storybook or a
-      relevant passage retrieved by a coding assistant. I built a knowledge platform that helps 50+
-      technical staff find relevant engineering documentation. My other ongoing interests are React
-      hydration, mobile performance and server rendering.
+      At Satrex, I worked on both sides of a trade, from the wallet interface to the Laravel backend
+      and database schema. At Hotelian, I built booking flows for travelers and agencies. Those
+      experiences still shape how I think about a payment screen. The person using it needs to know
+      what happened to their money, even when a request takes longer than expected.
     </p>
   </div>
   <Timeline />

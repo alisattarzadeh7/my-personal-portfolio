@@ -54,7 +54,7 @@ test('navigation and persistent contrast theme', async ({ page, isMobile }) => {
   await page.getByRole('navigation').getByText('Work').click()
   await expect(page).toHaveURL(/\/work\/?$/)
   await expect(page.locator('#theme')).toHaveAttribute('aria-pressed', 'true')
-  await page.locator('.project').first().click()
+  await page.locator('.project[href="/work/web-performance"]').click()
   await expect(page.locator('.choices')).toBeVisible()
   await page.locator('.toc a').last().click()
   await expect(page.locator('#lessons-learned')).toBeInViewport()
@@ -133,11 +133,11 @@ test('field charts switch by keyboard and plot one landing page to scale without
   try {
     await page.goto('/work/web-performance/')
     await expect(page.getByRole('radio', { name: 'CLS' })).toBeChecked()
-    await expect(page.locator('.vital-result:visible')).toHaveAttribute('data-metric','CLS')
+    await expect(page.locator('.vital-result:visible')).toHaveAttribute('data-metric', 'CLS')
     await page.getByRole('radio', { name: 'CLS' }).focus()
     for (const [name, values, max, good] of [
       ['LCP', ['4587', '1501'], 5000, 2500],
-      ['INP', ['822', '178'], 1000, 200],
+      ['INP', ['822', '180'], 1000, 200],
       ['CLS', ['0.33', '0.00'], 0.4, 0.1],
     ] as const) {
       await page.keyboard.press('ArrowRight')
@@ -182,7 +182,7 @@ test('the tab indicator follows rapid metric changes without moving the article'
   await expect(page.locator('astro-island:not([ssr]) .choices')).toBeVisible()
   await expect(tabs.getByRole('radio', { name: 'CLS' })).toBeChecked()
   await expect(tabs.locator('label:has(.choice-highlight)')).toHaveText('CLS')
-  await expect(page.locator('[data-metric="CLS"]')).toHaveCSS('opacity','1')
+  await expect(page.locator('[data-metric="CLS"]')).toHaveCSS('opacity', '1')
   const height = await page.locator('.vitals').evaluate((el) => el.clientHeight)
   await tabs.getByText('INP').click()
   await tabs.getByText('LCP').click()
@@ -227,6 +227,8 @@ test('routes fit, have valid anchors, unique titles and accessible content', asy
     '/writing/react-filter',
     '/work/web-performance',
     '/work/microfrontend-architecture',
+    '/work/experimentation',
+    '/work/offline-sales',
     '/work/design-system',
     '/work/ai-developer-platform',
   ]

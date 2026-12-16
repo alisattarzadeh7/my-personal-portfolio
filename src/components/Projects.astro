@@ -2,31 +2,49 @@
 import { getCollection } from 'astro:content'
 import { ArrowUpRight } from 'lucide-react'
 import Artwork from './Artwork.astro'
+
+interface Props {
+  featured?: boolean
+}
+const { featured = false } = Astro.props
 const projects = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order)
 ---
 
 <div class="grid md:grid-cols-2 gap-6">
   {
-    projects.map(({ id, data }) => (
-      <a class="project" data-reveal href={'/work/' + id}>
-        <Artwork kind={data.visual} />
+    projects.map(({ id, data }, i) => (
+      <a class:list={['project', { compact: featured && i >= 4 }]} data-reveal href={'/work/' + id}>
+        {(!featured || i < 4) && <Artwork kind={data.visual} />}
         <div class="project-text">
-          <>
-            <div class="flex justify-between gap-3">
-              <>
-                <h3>{data.title}</h3>
-                <ArrowUpRight className="shrink-0" />
-              </>
-            </div>
-            <p>{data.description}</p>
+          <span class="eyebrow">{data.topic}</span>
+          <div class="flex justify-between gap-3">
+            <h3>{data.title}</h3>
+            <ArrowUpRight className="shrink-0" aria-hidden />
+          </div>
+          <p>{data.description}</p>
+          {(!featured || i < 4) && (
             <ul class="tags">
               {data.tools.slice(0, 4).map((t) => (
                 <li>{t}</li>
               ))}
             </ul>
-          </>
+          )}
         </div>
       </a>
     ))
   }
 </div>
+<style>
+  .project-text .eyebrow {
+    font-size: 11px;
+    margin-bottom: 12px;
+    color: var(--link);
+    gap: 8px;
+  }
+  .project-text .eyebrow:before {
+    width: 18px;
+  }
+  .compact {
+    background: var(--panel);
+  }
+</style>

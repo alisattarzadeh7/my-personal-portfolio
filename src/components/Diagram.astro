@@ -20,31 +20,27 @@ const steps = [
     kind === 'stack' ? (
       <>
         <div class="node">
-          Fastify server<small>HTTP request</small>
+          Fastify<small>Handles the incoming request</small>
         </div>
         <div class="connector" />
         <div class="node dark">
-          Astro shell<small>Document composition · SSR</small>
+          Astro shell<small>Composes server-rendered HTML</small>
         </div>
         <div class="connector" />
         <div class="branch">
           {Array.from({ length: 6 }, (_, i) => (
             <div class="node" data-reveal>
-              React {String(i + 1).padStart(2, '0')}
-              <small>Deploy independently</small>
+              App {String(i + 1).padStart(2, '0')}
             </div>
           ))}
         </div>
         <div class="connector" />
-        <div class="grid grid-cols-2 gap-3">
-          <>
-            <div class="node">Shared components</div>
-            <div class="node">Shared authentication</div>
-          </>
+        <div class="node">
+          Shared services<small>Authentication · GrowthBook · Analytics</small>
         </div>
         <p>
-          Each React app has its own release boundary. The bottom row shows shared dependencies. A
-          request can use a single app.
+          Each box in the middle represents a separate deployment. A request can use just one app,
+          while all six draw on the same platform.
         </p>
       </>
     ) : (

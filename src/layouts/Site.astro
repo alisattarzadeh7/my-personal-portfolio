@@ -17,6 +17,7 @@ const pageTitle = path === '/' ? p.name + ' — ' + p.title : title + ' — ' + 
 const nav = [
   ['Home', '/'],
   ['Work', '/work'],
+  ['Experience', '/#experience'],
   ['About', '/about'],
   ['Writing', '/writing'],
 ] as const
@@ -31,6 +32,14 @@ const schema = {
       alumniOf: { '@type': 'CollegeOrUniversity', name: p.education.school },
       knowsLanguage: p.language.name,
       worksFor: { '@type': 'Organization', name: p.company },
+      knowsAbout: [
+        'Frontend architecture',
+        'System design',
+        'Growth experiments',
+        'Web performance',
+        'Design systems',
+        'Engineering leadership',
+      ],
       sameAs: [p.github, p.linkedin].filter(Boolean),
       url: Astro.site,
     },
@@ -144,7 +153,11 @@ const schema = {
       })
       for (const event of ['click', 'focusin'])
         document.addEventListener(event, (e) => {
-          if (e.target instanceof Element && !e.target.closest('header')) toggle(false)
+          if (
+            e.target instanceof Element &&
+            (!e.target.closest('header') || (event === 'click' && e.target.closest('nav a')))
+          )
+            toggle(false)
         })
       setupMotion()
     </script>

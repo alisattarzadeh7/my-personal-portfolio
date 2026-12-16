@@ -1,15 +1,15 @@
 ---
-title: React Design System
+title: A React Library for Five Teams
 topic: Design systems
-order: 3
+order: 4
 visual: design
 tools: [React, TypeScript, Storybook, Tailwind CSS, HeroUI, CSS variables, Framer Motion]
-description: I designed and built a shared React library so five engineering teams could reuse accessible interaction patterns and consistent visual styles.
+description: I built a React design system from scratch. Five teams adopted its accessible components and Storybook examples for common interactions.
 ---
 
 ## Overview
 
-I built the design system and shared React component libraries at Alibaba Travels from scratch. A component becomes useful across teams when its behavior is as predictable as its appearance. A dialog, for example, needs to return keyboard focus to a sensible place every time it closes.
+In 2026, I built the design system and shared React component libraries at Alibaba Travels from scratch. A component becomes useful across teams when its behavior is as predictable as its appearance. A dialog, for example, needs to return keyboard focus to a sensible place every time it closes.
 
 ## Engineering challenge
 

@@ -1,0 +1,171 @@
+---
+const visitors = [7, 35, 81]
+const stages = [10, 50, 100]
+---
+
+<figure class="rollout demo">
+  <figcaption class="eyebrow">Interactive example</figcaption>
+  <h2>Progressive rollout</h2>
+  <p>
+    Choose how many visitors get the new search form. Compare what the server sends with what the
+    browser displays.
+  </p>
+  <fieldset>
+    <legend>Rollout</legend>
+    {
+      stages.map((value) => (
+        <label>
+          <input type="radio" class="sr-only" name="rollout" value={value} checked={value === 50} />
+          {value}%
+        </label>
+      ))
+    }
+  </fieldset>
+  <div class="track" aria-hidden="true">
+    {visitors.map((v) => <i style={'left:' + v + '%'} />)}
+  </div>
+  <table>
+    <thead
+      ><tr><th scope="col">Visitor</th><th scope="col">Server</th><th scope="col">Browser</th></tr
+      ></thead
+    >
+    <tbody aria-live="polite">
+      {
+        visitors.map((v) => (
+          <tr>
+            <th scope="row">#{String(v).padStart(2, '0')}</th>
+            {['server', 'browser'].map(() => (
+              <td>
+                <span class="new">New</span>
+                <span class="original">Original</span>
+              </td>
+            ))}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+  <small>Illustrative visitors and rollout settings</small>
+</figure>
+<style>
+  .rollout {
+    --share: 0.5;
+  }
+  .rollout:has([value='10']:checked) {
+    --share: 0.1;
+  }
+  .rollout:has([value='100']:checked) {
+    --share: 1;
+  }
+  p,
+  small {
+    display: block;
+    line-height: 1.6;
+    font-size: 14px;
+    color: var(--sub);
+    margin-top: 12px;
+  }
+  fieldset {
+    display: flex;
+    gap: 6px;
+    margin-block: 20px 28px;
+  }
+  legend,
+  th {
+    font-size: 14px;
+    font-weight: 560;
+  }
+  legend {
+    margin-bottom: 8px;
+  }
+  label {
+    cursor: pointer;
+    flex: 1;
+    padding: 10px 0;
+    background: var(--panel);
+    color: var(--sub);
+    font-weight: 600;
+    font-size: 14px;
+    text-align: center;
+    border-radius: 9px;
+  }
+  label:has(:checked) {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  label:has(:focus-visible) {
+    outline: 3px solid var(--link);
+    outline-offset: 2px;
+  }
+  .track {
+    height: 8px;
+    background: var(--line);
+    position: relative;
+    border-radius: 10px;
+  }
+  .track:before {
+    content: '';
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    border-radius: inherit;
+    transform: scaleX(var(--share));
+    transform-origin: left;
+  }
+  i {
+    position: absolute;
+    top: 50%;
+    translate: -50% -50%;
+    width: 16px;
+    height: 16px;
+    background: var(--ink);
+    border: 3px solid var(--paper);
+    border-radius: 50%;
+  }
+  table {
+    width: 100%;
+    table-layout: fixed;
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+  }
+  th:first-child {
+    text-align: left;
+  }
+  th,
+  td {
+    padding-block: 11px;
+    border-bottom: 1px solid var(--line);
+  }
+  td {
+    color: var(--sub);
+  }
+  .new {
+    color: var(--link);
+    font-weight: 650;
+  }
+  .new,
+  .original {
+    display: none;
+  }
+  tr:first-child .new,
+  .rollout:has([value='10']:checked) tr:nth-child(2) .original,
+  .rollout:not(:has([value='10']:checked)) tr:nth-child(2) .new,
+  .rollout:has([value='100']:checked) tr:nth-child(3) .new,
+  .rollout:not(:has([value='100']:checked)) tr:nth-child(3) .original {
+    display: inline-block;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .track:before {
+      transition: transform 0.45s cubic-bezier(0.2, 0.85, 0.3, 1);
+    }
+    td span {
+      animation: assign 0.28s ease-out;
+    }
+    @keyframes assign {
+      from {
+        transform: translateY(4px);
+      }
+    }
+  }
+</style>

@@ -127,7 +127,7 @@
     animation-delay: 0.18s;
   }
   .project .needle {
-    transform-origin: 240px 169px;
+    transform-origin: 240px 161px;
     transition: rotate 0.45s cubic-bezier(0.2, 1.4, 0.4, 1);
   }
   .project.in-view .needle {
@@ -254,6 +254,9 @@
   .intro .actions > :nth-child(3) {
     animation-delay: 0.18s;
   }
+  nav a:nth-child(5) {
+    animation-delay: 0.24s;
+  }
   .eyebrow:before,
   nav a[aria-current]:after {
     transform-origin: left;
@@ -296,8 +299,11 @@
   .intro .lede {
     animation: arrive 0.6s 0.06s ease-out backwards;
   }
-  .intro h1 span {
-    animation: accent-in 0.8s cubic-bezier(0.26, 0.65, 0.3, 1);
+  .app-key {
+    transition: translate 0.42s cubic-bezier(0.18, 0.9, 0.26, 1.4);
+  }
+  .assembly:is(:hover, :focus-visible) .app-key {
+    translate: 0 -8px;
   }
   .invite.in-view .btn,
   footer.in-view a {
@@ -347,11 +353,7 @@
       scale: 1 0;
     }
   }
-  @keyframes accent-in {
-    from {
-      color: var(--ink);
-    }
-  }
+
   @keyframes highlight-heading {
     from {
       color: var(--link);
@@ -399,13 +401,15 @@
 .identity strong svg {
   color: var(--sub);
 }
-.identity .eyebrow {
-  margin: 2px 0 0;
-  gap: 8px;
-  font-size: 11px;
+.location {
+  display: block;
+  font-size: 14px;
+  margin-top: 3px;
+  color: var(--sub);
 }
-.identity .eyebrow:before {
-  width: 20px;
+.location span {
+  color: var(--link);
+  margin-inline: 3px;
 }
 .portrait {
   aspect-ratio: 1;
@@ -480,9 +484,8 @@
   .identity strong {
     font-size: 17px;
   }
-  .identity .eyebrow {
-    font-size: clamp(8px, 2.4vw, 10px);
-    letter-spacing: 0.08em;
+  .location {
+    font-size: clamp(10.5px, 3vw, 14px);
   }
   .about-intro {
     grid-template-columns: 1fr;

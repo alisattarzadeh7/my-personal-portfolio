@@ -8,13 +8,13 @@ const { home = false } = Astro.props
   {
     home && (
       <a href="#work" class="btn primary">
-        View engineering work <ArrowDown size={18} />
+        View work <ArrowDown size={18} />
       </a>
     )
   }
   {
     p.cv && (
-      <a href={p.cv} download class="btn">
+      <a href={p.cv} download={p.cvFilename} class="btn">
         <Download size={17} /> Download CV
       </a>
     )

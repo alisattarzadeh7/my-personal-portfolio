@@ -16,11 +16,11 @@
 }
 .vitals {
   --inset: 56px;
-  --good: #087354;
+  --good: #292929;
   font-variant-numeric: tabular-nums;
 }
 [data-theme='dark'] .vitals {
-  --good: #6cdaba;
+  --good: #e5e5e5;
 }
 .vitals-header,
 .vital-summary :is(dt, dd),
